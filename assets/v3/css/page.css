@@ -45,7 +45,7 @@
 .contact-wrap {
   max-width: var(--max);
   margin: 0 auto;
-  padding: 10rem var(--pad-x) 6rem;
+  padding: 5.5rem var(--pad-x) 6rem;
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   gap: clamp(3rem, 6vw, 6rem);
