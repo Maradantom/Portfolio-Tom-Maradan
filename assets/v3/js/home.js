@@ -35,18 +35,17 @@
   }
 
   // ---------- Grille projets : rotation photos ----------
-  document.querySelectorAll('.project-card .rot').forEach((rot, cardIdx) => {
+  document.querySelectorAll('.project-card .rot').forEach(rot => {
     const imgs = rot.querySelectorAll('img');
     if (imgs.length < 2) return;
     let idx = 0;
-    // Décalage entre cartes pour un effet aléatoire
-    setTimeout(() => {
-      setInterval(() => {
-        imgs[idx].classList.remove('active');
-        idx = (idx + 1) % imgs.length;
-        imgs[idx].classList.add('active');
-      }, 8000);
-    }, cardIdx * 1200);
+    const next = () => setTimeout(() => {
+      imgs[idx].classList.remove('active');
+      idx = (idx + 1 + Math.floor(Math.random() * (imgs.length - 1))) % imgs.length;
+      imgs[idx].classList.add('active');
+      next();
+    }, 4000 + Math.random() * 8000);
+    next();
   });
 
   // ---------- Hero carousel ----------
