@@ -48,7 +48,7 @@
     const idx = imgs.findIndex(img => img.classList.contains('active'));
     imgs[idx].classList.remove('active');
     imgs[(idx + 1 + Math.floor(Math.random() * (imgs.length - 1))) % imgs.length].classList.add('active');
-    setTimeout(changeOne, 3500);
+    setTimeout(changeOne, 2000);
   };
   if (rots.length) setTimeout(changeOne, 1500);
 
