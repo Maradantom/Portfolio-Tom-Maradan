@@ -480,6 +480,8 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); }
 .site-header.header-light:not(.scrolled):not(.menu-open) .header-nav { color: #fff; }
 .site-header.header-light:not(.scrolled):not(.menu-open) .burger span { background: #fff; }
 .site-header.menu-open { background: #fff; }
+/* backdrop-filter enferme le menu mobile (position: fixed) dans la hauteur du header */
+.site-header:has(.header-nav.mobile-open) { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
 /* Logo et croix restent visibles au-dessus du menu mobile ouvert */
 .site-header .header-brand, .site-header .burger { position: relative; z-index: 2; }
 

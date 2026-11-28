@@ -18,10 +18,17 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // Arrivée depuis une autre page avec une ancre : le saut natif ne suffit pas, on le refait une fois la page chargée
+  if (location.hash) {
+    window.addEventListener('load', () => {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+    });
+  }
+
   // ---------- Header : trait sous la rubrique visible ----------
   const spyTargets = [...document.querySelectorAll('.header-nav a')].map(a => {
     const href = a.getAttribute('href');
-    const id = href === '/contact/' ? '#contact' : href;
+    const id = href === '/preview/contact/' ? '#contact' : href;
     return { link: a, section: id.startsWith('#') ? document.querySelector(id) : null };
   }).filter(t => t.section);
   const spy = () => {
