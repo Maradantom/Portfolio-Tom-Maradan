@@ -21,30 +21,6 @@
   window.addEventListener('resize', onScroll);
   onScroll();
 
-  // Arrivée depuis une autre page avec une ancre : le saut natif ne suffit pas, on le refait une fois la page chargée
-  if (location.hash) {
-    window.addEventListener('load', () => {
-      document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
-    });
-  }
-
-  // ---------- Header : trait sous la rubrique visible ----------
-  const spyTargets = [...document.querySelectorAll('.header-nav a')].map(a => {
-    const href = a.getAttribute('href');
-    const id = href === '/preview/contact/' ? '#contact' : href;
-    return { link: a, section: id.startsWith('#') ? document.querySelector(id) : null };
-  }).filter(t => t.section);
-  const spy = () => {
-    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-    const current = atBottom
-      ? spyTargets[spyTargets.length - 1]
-      : spyTargets.filter(t => t.section.getBoundingClientRect().top <= window.innerHeight * 0.4).pop();
-    spyTargets.forEach(t => t.link.classList.toggle('active', t === current));
-  };
-  window.addEventListener('scroll', spy, { passive: true });
-  window.addEventListener('resize', spy);
-  spy();
-
   // ---------- Burger mobile ----------
   const burger = document.querySelector('.burger');
   const nav = document.querySelector('.header-nav');
@@ -101,7 +77,7 @@
   // ---------- i18n ----------
   const DICT = {
     fr: {
-      'nav.about':'À propos','nav.services':'Services','nav.projects':'Projets','nav.process':'Déroulement','nav.contact':'Contact','nav.portfolio':'Portfolio',
+      'nav.home':'Accueil','nav.about':'À propos','nav.services':'Services','nav.projects':'Projets','nav.process':'Déroulement','nav.contact':'Contact','nav.portfolio':'Portfolio',
       'hero.eyebrow':"StudioTM — Architecte d'intérieur, Lyon",
       'hero.title':"L'architecture qui prend de la hauteur.",
       'hero.lead':"Conception d'espaces, plans techniques, visualisation 3D, rénovation et suivi de chantier. Une approche visuelle rare, servie par l'œil du drone et le sens du détail.",
@@ -131,7 +107,7 @@
       'ck.no':'Refuser','ck.yes':'Accepter'
     },
     en: {
-      'nav.about':'About','nav.services':'Services','nav.projects':'Projects','nav.process':'Process','nav.contact':'Contact','nav.portfolio':'Portfolio',
+      'nav.home':'Home','nav.about':'About','nav.services':'Services','nav.projects':'Projects','nav.process':'Process','nav.contact':'Contact','nav.portfolio':'Portfolio',
       'hero.eyebrow':'StudioTM — Interior architect, Lyon',
       'hero.title':'Interior architecture, seen from above.',
       'hero.lead':"Space design, technical drawings, 3D visualisation, renovation and site supervision. A rare visual approach, served by the eye of the drone and a sharp attention to detail.",
