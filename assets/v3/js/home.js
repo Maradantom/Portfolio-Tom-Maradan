@@ -44,7 +44,7 @@
       idx = (idx + 1 + Math.floor(Math.random() * (imgs.length - 1))) % imgs.length;
       imgs[idx].classList.add('active');
       next();
-    }, 12000 + Math.random() * 10000);
+    }, 8000 + Math.random() * 6000);
     next();
   });
 
