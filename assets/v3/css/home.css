@@ -430,10 +430,17 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); }
   .header-nav.mobile-open {
     display: flex; flex-direction: column; gap: 2rem;
     position: fixed; inset: 0; background: #fff; padding: 6rem var(--pad-x) var(--pad-x);
-    align-items: flex-start; font-size: 1.5rem;
+    align-items: flex-start;
   }
+  .header-nav.mobile-open a { font-size: 1.75rem; padding: 0.35rem 0; }
   .burger { display: block; }
-  .header-nav.mobile-open ~ .lang-toggle { display: none; }
+  /* Langue : seulement dans le menu ouvert, en bas */
+  .site-header .lang-toggle { display: none; }
+  .site-header .header-nav.mobile-open ~ .lang-toggle {
+    display: flex; position: fixed; z-index: 2; bottom: 2.5rem; left: var(--pad-x);
+    margin-left: -0.9rem; font-size: 1rem;
+  }
+  .site-header .header-nav.mobile-open ~ .lang-toggle button { padding: 0.65rem 0.9rem; }
 
   .about { grid-template-columns: 1fr; }
   .projects-grid { grid-template-columns: 1fr; }
