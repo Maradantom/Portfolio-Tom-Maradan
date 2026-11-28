@@ -165,22 +165,6 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); }
 .hero-cta svg { width: 16px; height: 16px; transition: transform 0.4s var(--ease); }
 .hero-cta:hover svg { transform: translateX(4px); }
 
-.hero-scroll {
-  position: absolute; bottom: 2rem; right: var(--pad-x);
-  color: rgba(255,255,255,0.7); font-size: 0.7rem;
-  letter-spacing: 0.2em; text-transform: uppercase;
-  display: flex; align-items: center; gap: 0.75rem;
-}
-.hero-scroll::after {
-  content: ""; display: block; width: 40px; height: 1px; background: currentColor;
-  animation: scrollHint 2s ease-in-out infinite;
-  transform-origin: left;
-}
-@keyframes scrollHint {
-  0%, 100% { transform: scaleX(1); }
-  50% { transform: scaleX(1.5); }
-}
-
 /* ---------- Sections génériques ---------- */
 .section { padding: var(--pad-y) var(--pad-x); max-width: var(--max); margin: 0 auto; }
 .section-header { margin-bottom: clamp(2.5rem, 6vw, 5rem); max-width: 720px; }
