@@ -448,6 +448,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); }
   .news-inner { grid-template-columns: 1fr; }
   .process-steps { grid-template-columns: 1fr; }
   .process-steps::before { display: none; }
+  .step-num { width: 44px; height: 44px; font-size: 0.85rem; margin-bottom: 0.85rem; }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
   .footer-brand { grid-column: 1 / -1; }
 }
