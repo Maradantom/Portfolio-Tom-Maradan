@@ -18,6 +18,23 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // ---------- Header : trait sous la rubrique visible ----------
+  const spyTargets = [...document.querySelectorAll('.header-nav a')].map(a => {
+    const href = a.getAttribute('href');
+    const id = href === '/contact/' ? '#contact' : href;
+    return { link: a, section: id.startsWith('#') ? document.querySelector(id) : null };
+  }).filter(t => t.section);
+  const spy = () => {
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    const current = atBottom
+      ? spyTargets[spyTargets.length - 1]
+      : spyTargets.filter(t => t.section.getBoundingClientRect().top <= window.innerHeight * 0.4).pop();
+    spyTargets.forEach(t => t.link.classList.toggle('active', t === current));
+  };
+  window.addEventListener('scroll', spy, { passive: true });
+  window.addEventListener('resize', spy);
+  spy();
+
   // ---------- Burger mobile ----------
   const burger = document.querySelector('.burger');
   const nav = document.querySelector('.header-nav');

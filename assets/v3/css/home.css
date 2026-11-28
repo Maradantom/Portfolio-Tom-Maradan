@@ -107,7 +107,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); }
   content: ""; position: absolute; left: 0; right: 100%; bottom: 0;
   height: 1px; background: currentColor; transition: right 0.4s var(--ease);
 }
-.header-nav a:hover::after { right: 0; }
+.header-nav a:hover::after, .header-nav a.active::after { right: 0; }
 .lang-toggle {
   display: flex; align-items: center; gap: 0.4rem;
   font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
