@@ -11,11 +11,14 @@
 
   // ---------- Header scroll ----------
   const header = document.querySelector('.site-header');
+  const hero = document.querySelector('.hero');
   const onScroll = () => {
-    if (window.scrollY > 40) header.classList.add('scrolled');
-    else header.classList.remove('scrolled');
+    // Le header ne passe en blanc qu'une fois l'image d'accueil entièrement passée dessous
+    const limit = hero ? hero.offsetHeight - header.offsetHeight : 40;
+    header.classList.toggle('scrolled', window.scrollY >= limit);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
   onScroll();
 
   // Arrivée depuis une autre page avec une ancre : le saut natif ne suffit pas, on le refait une fois la page chargée
@@ -49,11 +52,13 @@
     burger.addEventListener('click', () => {
       burger.classList.toggle('open');
       nav.classList.toggle('mobile-open');
+      header.classList.toggle('menu-open');
       document.body.style.overflow = burger.classList.contains('open') ? 'hidden' : '';
     });
     nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
       burger.classList.remove('open');
       nav.classList.remove('mobile-open');
+      header.classList.remove('menu-open');
       document.body.style.overflow = '';
     }));
   }
