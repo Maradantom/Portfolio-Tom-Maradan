@@ -35,18 +35,22 @@
   }
 
   // ---------- Grille projets : rotation photos ----------
-  document.querySelectorAll('.project-card .rot').forEach(rot => {
-    const imgs = rot.querySelectorAll('img');
-    if (imgs.length < 2) return;
-    let idx = 0;
-    const next = () => setTimeout(() => {
-      imgs[idx].classList.remove('active');
-      idx = (idx + 1 + Math.floor(Math.random() * (imgs.length - 1))) % imgs.length;
-      imgs[idx].classList.add('active');
-      next();
-    }, 8000 + Math.random() * 6000);
-    next();
-  });
+  // Une seule vignette change à la fois ; chacune passe une fois par tour, dans un ordre aléatoire
+  const rots = [...document.querySelectorAll('.project-card .rot')].filter(r => r.children.length > 1);
+  let queue = [], lastRot;
+  const changeOne = () => {
+    if (!queue.length) {
+      queue = [...rots].sort(() => Math.random() - 0.5);
+      if (queue[0] === lastRot) queue.push(queue.shift());
+    }
+    lastRot = queue.shift();
+    const imgs = [...lastRot.children];
+    const idx = imgs.findIndex(img => img.classList.contains('active'));
+    imgs[idx].classList.remove('active');
+    imgs[(idx + 1 + Math.floor(Math.random() * (imgs.length - 1))) % imgs.length].classList.add('active');
+    setTimeout(changeOne, 3500);
+  };
+  if (rots.length) setTimeout(changeOne, 1500);
 
   // ---------- Hero carousel ----------
   const slides = document.querySelectorAll('.hero-slide');
