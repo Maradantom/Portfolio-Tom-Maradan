@@ -443,7 +443,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); }
   .site-header .header-nav.mobile-open ~ .lang-toggle button { padding: 0.65rem 0.9rem; }
 
   .about { grid-template-columns: 1fr; }
-  .projects-grid { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: 1fr 1fr; }
   .projects-grid .project-card { grid-column: span 1; height: auto; aspect-ratio: 4/3; }
   .news-inner { grid-template-columns: 1fr; }
   .process-steps { grid-template-columns: 1fr; }
@@ -452,6 +452,13 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); }
   .footer-brand { grid-column: 1 / -1; }
 }
 @media (max-width: 560px) {
+  /* Projets sur 2 colonnes : vignettes en hauteur, légende réduite, logo en haut */
+  .projects-grid { gap: 0.5rem; }
+  .projects-grid .project-card { aspect-ratio: 4/5; }
+  .project-card .caption { left: 0.65rem; right: 0.65rem; bottom: 0.65rem; }
+  .project-card .caption .eyebrow { font-size: 0.55rem; letter-spacing: 0.15em; }
+  .project-card .caption strong { display: block; font-size: 0.8rem; line-height: 1.25; }
+  .project-card::after { top: 0.55rem; right: 0.6rem; bottom: auto; width: 46px; height: 14px; }
   .footer-grid { grid-template-columns: 1fr; }
   .hero { min-height: 560px; }
   .cookie-banner { left: 1rem; right: 1rem; bottom: 1rem; }
