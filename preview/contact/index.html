@@ -61,11 +61,15 @@
     <span class="signature-line" aria-hidden="true"></span>
   </a>
   <nav class="header-nav" aria-label="Navigation principale">
-    <a href="/preview/">Accueil</a>
-    <a href="/preview/projets/">Projets</a>
+    <a href="/preview/" data-en="Home">Accueil</a>
+    <a href="/preview/projets/" data-en="Projects">Projets</a>
     <a href="/preview/contact/" class="active">Contact</a>
   </nav>
-  <div class="lang-toggle" style="visibility:hidden"><button>FR</button></div>
+  <div class="lang-toggle" aria-label="Choix de la langue">
+    <button class="active" data-lang="fr">FR</button>
+    <span>/</span>
+    <button data-lang="en">EN</button>
+  </div>
   <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
 </header>
 
@@ -74,8 +78,8 @@
 
     <div class="contact-intro">
       <span class="eyebrow">Contact</span>
-      <h1>Discutons de<br>votre projet.</h1>
-      <p class="lead">Une question, une envie, un projet précis ou une simple curiosité — écrivez ou appelez, je réponds personnellement sous 48h.</p>
+      <h1 data-en-html="Let's talk about<br>your project.">Discutons de<br>votre projet.</h1>
+      <p class="lead" data-en="A question, an idea, a specific project or simple curiosity — write or call, I reply personally within 48 hours.">Une question, une envie, un projet précis ou une simple curiosité — écrivez ou appelez, je réponds personnellement sous 48h.</p>
 
       <div class="contact-methods">
         <a class="contact-method" href="mailto:contact@studiotm.fr">
@@ -88,7 +92,7 @@
         <a class="contact-method" href="tel:+33672256783">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <div class="contact-method-text">
-            <span class="label">Téléphone</span>
+            <span class="label" data-en="Phone">Téléphone</span>
             <span class="value">+33 6 72 25 67 83</span>
           </div>
         </a>
@@ -96,14 +100,14 @@
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.75.46 3.46 1.32 4.97L2 22l5.2-1.36c1.46.8 3.1 1.22 4.83 1.22h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2z"/></svg>
           <div class="contact-method-text">
             <span class="label">WhatsApp</span>
-            <span class="value">Réponse rapide</span>
+            <span class="value" data-en="Quick reply">Réponse rapide</span>
           </div>
         </a>
         <div class="contact-method" style="cursor:default;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           <div class="contact-method-text">
-            <span class="label">Zone d'intervention</span>
-            <span class="value">Lyon &amp; Sud de la France</span>
+            <span class="label" data-en="Service area">Zone d'intervention</span>
+            <span class="value" data-en="Lyon &amp; Southern France">Lyon &amp; Sud de la France</span>
           </div>
         </div>
       </div>
@@ -119,21 +123,21 @@
     </div>
 
     <aside class="contact-form-card">
-      <h2>Écrivez-moi</h2>
-      <p class="sub">Tous les champs sont nécessaires. Vos données restent strictement confidentielles.</p>
+      <h2 data-en="Write to me">Écrivez-moi</h2>
+      <p class="sub" data-en="All fields are required. Your data remains strictly confidential.">Tous les champs sont nécessaires. Vos données restent strictement confidentielles.</p>
 
       <form id="contact-form" novalidate>
         <div class="form-grid-2">
           <div class="form-field">
-            <label for="prenom">Prénom</label>
-            <input id="prenom" type="text" name="prenom" placeholder="Prénom" required
+            <label for="prenom" data-en="First name">Prénom</label>
+            <input id="prenom" type="text" name="prenom" placeholder="Prénom" data-en-placeholder="First name" required
                    minlength="2" maxlength="50"
                    pattern="[A-Za-zÀ-ÿ\- ']{2,50}"
                    autocomplete="given-name">
           </div>
           <div class="form-field">
-            <label for="nom">Nom</label>
-            <input id="nom" type="text" name="nom" placeholder="Nom" required
+            <label for="nom" data-en="Last name">Nom</label>
+            <input id="nom" type="text" name="nom" placeholder="Nom" data-en-placeholder="Last name" required
                    minlength="2" maxlength="50"
                    pattern="[A-Za-zÀ-ÿ\- ']{2,50}"
                    autocomplete="family-name">
@@ -142,35 +146,35 @@
         <div class="form-grid-2">
           <div class="form-field">
             <label for="email">Email</label>
-            <input id="email" type="email" name="email" placeholder="vous@exemple.com" required
+            <input id="email" type="email" name="email" placeholder="vous@exemple.com" data-en-placeholder="you@example.com" required
                    maxlength="100"
                    pattern="^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$"
                    autocomplete="email">
           </div>
           <div class="form-field">
-            <label for="telephone">Téléphone</label>
+            <label for="telephone" data-en="Phone">Téléphone</label>
             <input id="telephone" type="tel" name="telephone" placeholder="06 12 34 56 78" required
                    pattern="^(?:(?:\+|00)33[\s.\-]?(?:\(0\)[\s.\-]?)?|0)[1-9](?:[\s.\-]?\d{2}){4}$"
                    inputmode="tel" autocomplete="tel">
           </div>
         </div>
         <div class="form-field">
-          <label for="sujet">Sujet</label>
-          <input id="sujet" type="text" name="sujet" placeholder="Objet de votre demande" required
+          <label for="sujet" data-en="Subject">Sujet</label>
+          <input id="sujet" type="text" name="sujet" placeholder="Objet de votre demande" data-en-placeholder="What is your request about?" required
                  minlength="3" maxlength="100">
         </div>
         <div class="form-field">
           <label for="message">Message</label>
-          <textarea id="message" name="message" placeholder="Décrivez votre projet, vos envies, vos contraintes…" required
+          <textarea id="message" name="message" placeholder="Décrivez votre projet, vos envies, vos contraintes…" data-en-placeholder="Describe your project, your wishes, your constraints…" required
                     minlength="10" maxlength="2000"></textarea>
         </div>
         <!-- Honeypot anti-spam -->
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;">
-        <button type="submit">Envoyer le message
+        <button type="submit"><span data-en="Send message">Envoyer le message</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:14px;height:14px;"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
         <p class="form-consent">
-          En envoyant ce message, vous acceptez que vos données soient utilisées pour vous répondre. Voir la <a href="/politique-confidentialite/">politique de confidentialité</a>.
+          <span data-en="By sending this message, you agree that your data will be used to reply to you. See the">En envoyant ce message, vous acceptez que vos données soient utilisées pour vous répondre. Voir la</span> <a href="/politique-confidentialite/" data-en="privacy policy">politique de confidentialité</a>.
         </p>
       </form>
     </aside>
@@ -182,11 +186,11 @@
   <div class="footer-grid">
     <div class="footer-brand">
       <img src="/photosite/logo/Noirlong.webp" alt="StudioTM">
-      <p>StudioTM — Studio d'architecture d'intérieur basé à Lyon. Plans, 3D, rénovation, suivi de chantier.</p>
+      <p data-en="StudioTM — Interior architecture studio based in Lyon. Drawings, 3D, renovation, site supervision.">StudioTM — Studio d'architecture d'intérieur basé à Lyon. Plans, 3D, rénovation, suivi de chantier.</p>
     </div>
     <div>
       <h5>Site</h5>
-      <a href="/preview/">Accueil</a>
+      <a href="/preview/" data-en="Home">Accueil</a>
       <a href="/preview/contact/">Contact</a>
     </div>
     <div>
@@ -196,17 +200,17 @@
       <a href="https://wa.me/33672256783" target="_blank" rel="noopener">WhatsApp</a>
     </div>
     <div>
-      <h5>Suivre</h5>
+      <h5 data-en="Follow">Suivre</h5>
       <a href="https://www.instagram.com/studiotm___/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.linkedin.com/in/tom-maradan" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© <span id="year"></span> StudioTM — Tom Maradan. Tous droits réservés.</span>
+    <span>© <span id="year"></span> StudioTM — Tom Maradan. <span data-en="All rights reserved.">Tous droits réservés.</span></span>
     <span>
-      <a href="/mentions-legales/" style="display:inline; margin-right: 1rem;">Mentions légales</a>
-      <a href="/politique-confidentialite/" style="display:inline; margin-right: 1rem;">Politique de confidentialité</a>
-      <a href="/cgv/" style="display:inline;">CGV</a>
+      <a href="/mentions-legales/" style="display:inline; margin-right: 1rem;" data-en="Legal notice">Mentions légales</a>
+      <a href="/politique-confidentialite/" style="display:inline; margin-right: 1rem;" data-en="Privacy policy">Politique de confidentialité</a>
+      <a href="/cgv/" style="display:inline;" data-en="Terms">CGV</a>
     </span>
   </div>
 </footer>
@@ -222,7 +226,7 @@
     const btn = form.querySelector('button[type="submit"]');
     let sending = false;
 
-    const errors = {
+    const errorsFr = {
       nom:       "Indiquez votre nom (2 à 50 caractères).",
       prenom:    "Indiquez votre prénom (2 à 50 caractères).",
       telephone: "Numéro français à 10 chiffres (ex : 06 12 34 56 78).",
@@ -231,12 +235,22 @@
       message:   "Le message doit faire entre 10 et 2000 caractères."
     };
 
+    const errorsEn = {
+      nom:       "Please enter your last name (2 to 50 characters).",
+      prenom:    "Please enter your first name (2 to 50 characters).",
+      telephone: "10-digit French number (e.g. 06 12 34 56 78).",
+      email:     "Invalid email address (e.g. name@example.com).",
+      sujet:     "The subject must be 3 to 100 characters long.",
+      message:   "The message must be 10 to 2000 characters long."
+    };
+    const isEn = () => document.documentElement.lang === 'en';
+
     const phone = form.querySelector('[name="telephone"]');
     phone.addEventListener('blur', () => phone.value = phone.value.replace(/[\s.\-]+/g, ' ').trim());
 
     const checkField = (f) => {
       f.setCustomValidity('');
-      if (!f.checkValidity()) f.setCustomValidity(errors[f.name] || 'Champ invalide.');
+      if (!f.checkValidity()) f.setCustomValidity((isEn() ? errorsEn : errorsFr)[f.name] || (isEn() ? 'Invalid field.' : 'Champ invalide.'));
     };
     form.querySelectorAll('input, textarea').forEach(f => {
       f.addEventListener('blur', () => checkField(f));
@@ -256,7 +270,7 @@
         .then(() => { form.reset(); window.location.href = "/merci/"; })
         .catch((err) => {
           console.error('Erreur EmailJS:', err);
-          alert("Erreur d'envoi. Vérifiez votre connexion et réessayez.");
+          alert(isEn() ? "Sending failed. Check your connection and try again." : "Erreur d'envoi. Vérifiez votre connexion et réessayez.");
         })
         .finally(() => {
           sending = false;
@@ -268,6 +282,6 @@
 </script>
 
 <script src="/assets/v3/js/analytics.js" defer></script>
-<script src="/assets/v3/js/nav.js" defer></script>
+<script src="/assets/v3/js/nav.js?v=2" defer></script>
 </body>
 </html>

@@ -34,4 +34,27 @@
     window.addEventListener('resize', onScroll);
     onScroll();
   }
+
+  // Traduction FR / EN : le français est dans le HTML, l'anglais dans les attributs data-en*
+  const langButtons = document.querySelectorAll('.lang-toggle button[data-lang]');
+  if (langButtons.length) {
+    const swap = (attr, prop, lang) => {
+      document.querySelectorAll('[' + attr + ']').forEach(el => {
+        if (el.stmFr === undefined) el.stmFr = el.dataset.fr || el[prop];
+        el[prop] = lang === 'en' ? el.getAttribute(attr) : el.stmFr;
+      });
+    };
+    const apply = (lang) => {
+      swap('data-en', 'textContent', lang);
+      swap('data-en-html', 'innerHTML', lang);
+      swap('data-en-placeholder', 'placeholder', lang);
+      document.documentElement.lang = lang;
+      langButtons.forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    };
+    langButtons.forEach(b => b.addEventListener('click', () => {
+      localStorage.setItem('stm_lang', b.dataset.lang);
+      apply(b.dataset.lang);
+    }));
+    if (localStorage.getItem('stm_lang') === 'en') apply('en');
+  }
 })();
