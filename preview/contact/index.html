@@ -217,10 +217,8 @@
 
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 
-<!-- EmailJS -->
-<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<!-- Envoi du formulaire : script o2switch/envoi.php -->
 <script>
-  emailjs.init("R8B3JSxI6kY5aOU1T");
   (function () {
     const form = document.getElementById('contact-form');
     const btn = form.querySelector('button[type="submit"]');
@@ -266,10 +264,14 @@
       sending = true;
       btn.disabled = true;
       btn.classList.add('loading');
-      emailjs.sendForm('service_tm', 'template_kv2vrxc', this)
-        .then(() => { form.reset(); window.location.href = "/merci/"; })
+      fetch('https://formulaire.studiotm.fr/envoi.php', { method: 'POST', body: new FormData(form) })
+        .then((res) => {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          form.reset();
+          window.location.href = "/merci/";
+        })
         .catch((err) => {
-          console.error('Erreur EmailJS:', err);
+          console.error('Erreur formulaire:', err);
           alert(isEn() ? "Sending failed. Check your connection and try again." : "Erreur d'envoi. Vérifiez votre connexion et réessayez.");
         })
         .finally(() => {
