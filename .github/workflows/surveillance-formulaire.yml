@@ -1,5 +1,6 @@
-# Vérifie chaque jour que le formulaire de contact peut fonctionner.
-# En cas d'échec, GitHub prévient par email.
+# Vérifie chaque jour le certificat de sécurité du formulaire de contact.
+# o2switch le renouvelle automatiquement ; en cas de problème, GitHub prévient par email.
+# Seul le certificat est testé : o2switch coupe les requêtes web venant des serveurs de GitHub.
 name: Surveillance du formulaire de contact
 
 on:
@@ -13,12 +14,15 @@ jobs:
   verifier:
     runs-on: ubuntu-latest
     steps:
-      - name: Le script répond en HTTPS
+      - name: Le certificat est valide encore au moins 20 jours
         run: |
-          code=$(curl -sS --http1.1 --retry 3 --retry-delay 60 --retry-all-errors --max-time 30 -o /dev/null -w '%{http_code}' https://formulaire.studiotm.fr/envoi.php)
-          echo "Réponse : $code (attendu : 405)"
-          test "$code" = "405"
-      - name: Le certificat expire dans plus de 20 jours
-        run: |
-          echo | openssl s_client -connect formulaire.studiotm.fr:443 -servername formulaire.studiotm.fr 2>/dev/null \
-            | openssl x509 -noout -enddate -checkend $((20 * 86400))
+          set -o pipefail
+          for essai in 1 2 3; do
+            if echo | timeout 30 openssl s_client -connect formulaire.studiotm.fr:443 -servername formulaire.studiotm.fr \
+                 -verify_hostname formulaire.studiotm.fr -verify_return_error 2>/dev/null \
+                 | openssl x509 -noout -issuer -enddate -checkend $((20 * 86400)); then
+              exit 0
+            fi
+            sleep 60
+          done
+          exit 1
