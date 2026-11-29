@@ -15,7 +15,7 @@ jobs:
     steps:
       - name: Le script répond en HTTPS
         run: |
-          code=$(curl -sS --retry 3 --retry-delay 60 --retry-all-errors --max-time 30 -o /dev/null -w '%{http_code}' https://formulaire.studiotm.fr/envoi.php)
+          code=$(curl -sS --http1.1 --retry 3 --retry-delay 60 --retry-all-errors --max-time 30 -o /dev/null -w '%{http_code}' https://formulaire.studiotm.fr/envoi.php)
           echo "Réponse : $code (attendu : 405)"
           test "$code" = "405"
       - name: Le certificat expire dans plus de 20 jours
