@@ -1,0 +1,24 @@
+# Vérifie chaque jour que le formulaire de contact peut fonctionner.
+# En cas d'échec, GitHub prévient par email.
+name: Surveillance du formulaire de contact
+
+on:
+  schedule:
+    - cron: '17 7 * * *' # tous les jours à 7h17 UTC
+  workflow_dispatch: # lancement manuel possible
+
+permissions: {}
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Le script répond en HTTPS
+        run: |
+          code=$(curl -sS --retry 3 --retry-delay 60 --retry-all-errors --max-time 30 -o /dev/null -w '%{http_code}' https://formulaire.studiotm.fr/envoi.php)
+          echo "Réponse : $code (attendu : 405)"
+          test "$code" = "405"
+      - name: Le certificat expire dans plus de 20 jours
+        run: |
+          echo | openssl s_client -connect formulaire.studiotm.fr:443 -servername formulaire.studiotm.fr 2>/dev/null \
+            | openssl x509 -noout -enddate -checkend $((20 * 86400))
