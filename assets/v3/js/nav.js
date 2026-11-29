@@ -40,14 +40,16 @@
   if (langButtons.length) {
     const swap = (attr, prop, lang) => {
       document.querySelectorAll('[' + attr + ']').forEach(el => {
-        if (el.stmFr === undefined) el.stmFr = el.dataset.fr || el[prop];
-        el[prop] = lang === 'en' ? el.getAttribute(attr) : el.stmFr;
+        const key = 'stm:' + attr;
+        if (el[key] === undefined) el[key] = el.dataset.fr || el[prop];
+        el[prop] = lang === 'en' ? el.getAttribute(attr) : el[key];
       });
     };
     const apply = (lang) => {
       swap('data-en', 'textContent', lang);
       swap('data-en-html', 'innerHTML', lang);
       swap('data-en-placeholder', 'placeholder', lang);
+      swap('data-en-alt', 'alt', lang);
       document.documentElement.lang = lang;
       langButtons.forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
     };
