@@ -145,6 +145,38 @@
   .form-grid-2 { grid-template-columns: 1fr; }
 }
 
+/* Contact V3 : image à gauche, formulaire à droite (57px / 51px = hauteur du header) */
+.contact-wrap.contact-split {
+  max-width: none; padding: 57px 0 0; gap: 0;
+  grid-template-columns: 1fr 1fr; align-items: stretch;
+}
+.contact-split .contact-intro {
+  display: flex; flex-direction: column; justify-content: center;
+  min-height: calc(100vh - 57px); padding: 3.5rem var(--pad-x); color: #fff;
+  background: linear-gradient(rgba(10,10,10,0.5), rgba(10,10,10,0.68)),
+    url('/photoprojet/13-projet-algor-jonage-2026/3D/127a6b1a-6c9b-4527-9330-5f211356c491.webp') center / cover;
+}
+.contact-split .contact-intro .eyebrow { align-self: flex-start; color: #fff; }
+.contact-split .contact-intro h1 { color: #fff; }
+.contact-split .contact-intro p.lead { color: rgba(255,255,255,0.88); margin-bottom: 2rem; }
+.contact-split .contact-methods { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.75rem; }
+.contact-split .contact-method { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.3); }
+.contact-split .contact-method:hover { background: rgba(255,255,255,0.18); border-color: #fff; }
+.contact-split .contact-method svg,
+.contact-split .contact-method .label,
+.contact-split .contact-method .value { color: #fff; }
+.contact-split .contact-socials a { color: #fff; border-color: rgba(255,255,255,0.4); }
+.contact-split .contact-socials a:hover { background: #fff; border-color: #fff; color: var(--ink); }
+.contact-split .contact-form-card {
+  display: flex; flex-direction: column; justify-content: center;
+  border: 0; padding: 3rem clamp(1.25rem, 6vw, 6rem);
+}
+@media (max-width: 900px) {
+  .contact-wrap.contact-split { grid-template-columns: 1fr; padding-top: 51px; }
+  .contact-split .contact-intro { min-height: 0; padding: 3rem var(--pad-x); }
+  .contact-split .contact-form-card { padding: 2.5rem var(--pad-x) 3rem; }
+}
+
 /* Page 404 dédiée */
 .err-hero {
   min-height: 100vh; padding: 8rem var(--pad-x) 4rem;
