@@ -200,6 +200,10 @@
   color: var(--bg-soft); z-index: -1; line-height: 1;
   letter-spacing: -0.05em;
 }
+.err-hero.merci-hero::before { content: none; } /* pas de "404" sur la page Merci */
+.err-hero.merci-hero .actions { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.err-hero.merci-hero .btn-outline { justify-content: center; }
+@media (max-width: 600px) { .err-hero.merci-hero .actions { grid-auto-flow: row; grid-auto-rows: 1fr; } }
 .err-hero-inner { max-width: 560px; }
 .err-hero .eyebrow { display: inline-flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; }
 .err-hero .eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; }

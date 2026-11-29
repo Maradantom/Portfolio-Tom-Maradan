@@ -268,7 +268,7 @@
         .then((res) => {
           if (!res.ok) throw new Error('HTTP ' + res.status);
           form.reset();
-          window.location.href = "/merci/";
+          window.location.href = "/preview/merci/";
         })
         .catch((err) => {
           console.error('Erreur formulaire:', err);
