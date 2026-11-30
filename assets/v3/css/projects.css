@@ -704,7 +704,7 @@ body.lightbox-open { overflow: hidden; }
   font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
   color: rgba(255,255,255,0.85); margin-bottom: 1.25rem;
 }
-.pin-hero-title .meta::before { content: ""; width: 32px; height: 1px; background: currentColor; }
+.pin-hero-title .meta::before { content: ""; width: 8px; height: 1px; background: currentColor; }
 .pin-hero-title h1 {
   color: #fff; font-weight: 200;
   font-size: clamp(2.5rem, 7vw, 5.5rem);
@@ -735,7 +735,7 @@ body.lightbox-open { overflow: hidden; }
   transition: opacity 0.4s ease;
 }
 .pin-hero-scroll::after {
-  content: ""; display: block; width: 40px; height: 1px; background: currentColor;
+  content: ""; display: block; width: 8px; height: 1px; background: currentColor;
   animation: pinScrollHint 2s ease-in-out infinite;
   transform-origin: left;
 }
@@ -792,7 +792,7 @@ body.lightbox-open { overflow: hidden; }
   display: flex; align-items: center; gap: 0.75rem; z-index: 2;
 }
 .pin-hero-scroll::after {
-  content: ""; display: block; width: 40px; height: 1px; background: currentColor;
+  content: ""; display: block; width: 8px; height: 1px; background: currentColor;
   animation: pinScrollHint 2s ease-in-out infinite;
   transform-origin: left;
 }
@@ -826,7 +826,7 @@ body.lightbox-open { overflow: hidden; }
   color: var(--ink-soft); margin-bottom: 2rem;
   display: inline-flex; align-items: center; gap: 0.75rem;
 }
-.fb3-more h4::before { content: ""; width: 32px; height: 1px; background: currentColor; }
+.fb3-more h4::before { content: ""; width: 8px; height: 1px; background: currentColor; }
 .fb3-more-grid {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem;
 }
