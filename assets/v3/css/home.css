@@ -312,7 +312,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); }
   margin-top: 1.5rem; margin-bottom: 3rem;
   border: 1px solid var(--ink); border-radius: 999px; padding: 4px;
   position: relative;
-  min-width: 320px;
+  min-width: min(320px, 100%);
 }
 .process-toggle button {
   padding: 0.6rem 1.75rem; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
@@ -328,6 +328,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); }
   transition: transform 0.5s var(--ease);
 }
 .process-toggle[data-mode="pro"] .toggle-thumb { transform: translateX(100%); }
+@media (max-width: 400px) { .process-toggle button { padding: 0.6rem 0.5rem; letter-spacing: 0.08em; } }
 .process-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; position: relative; }
 .process-steps::before {
   content: ""; position: absolute; top: 32px; left: 5%; right: 5%; height: 1px; background: var(--line); z-index: 0;
@@ -467,7 +468,6 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); }
   .project-card::after { top: 0.55rem; right: 0.6rem; bottom: auto; width: 46px; height: 14px; }
   .footer-grid { grid-template-columns: 1fr; }
   .hero { min-height: 560px; }
-  .cookie-banner { left: 1rem; right: 1rem; bottom: 1rem; }
   .float-contact { bottom: 1rem; right: 1rem; }
   /* Image sur tout l'écran (+4rem : zone sous la barre flottante de Safari) et bouton
      principal aligné avec le bouton contact : 56px de haut, à 1rem du bas visible */
@@ -480,6 +480,16 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); }
     height: 56px; justify-content: center; padding: 0 1.1rem; letter-spacing: 0.08em;
   }
 }
+
+/* Bandeau cookies placé pour ne pas cacher le bouton principal :
+   à droite au-dessus du bouton contact sur ordinateur, sous le header sur mobile */
+@media (min-width: 901px) { .cookie-banner { left: auto; bottom: 6.5rem; } }
+@media (max-width: 900px) {
+  .cookie-banner { top: 4.75rem; bottom: auto; left: 1rem; right: 1rem; margin: 0 auto; padding: 1rem; transform: translateY(-20px); }
+  .cookie-banner h4 { display: none; }
+  .cookie-banner p { font-size: 0.75rem; margin-bottom: 0.75rem; }
+}
+body:has(.header-nav.mobile-open) .cookie-banner { display: none; }
 
 /* iPhone zoome sur les champs dont le texte fait moins de 16px */
 @media (max-width: 900px), (pointer: coarse) {

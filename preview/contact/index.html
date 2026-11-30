@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://studiotm.fr/contact/">
   <meta property="og:title" content="Contact - StudioTM">
   <meta property="og:description" content="Discutons de votre projet d'architecture intérieure à Lyon.">
-  <meta property="og:image" content="https://studiotm.fr/photosite/passion-photo/contact.webp">
+  <meta property="og:image" content="https://studiotm.fr/photosite/og/contact.jpg">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="StudioTM">
   <meta name="twitter:card" content="summary_large_image">
@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/assets/v3/css/home.css?v=24">
+  <link rel="stylesheet" href="/assets/v3/css/home.css?v=25">
   <link rel="stylesheet" href="/assets/v3/css/page.css?v=9">
 
   <script type="application/ld+json">
@@ -132,14 +132,14 @@
             <label for="prenom" data-en="First name">Prénom</label>
             <input id="prenom" type="text" name="prenom" placeholder="Prénom" data-en-placeholder="First name" required
                    minlength="2" maxlength="50"
-                   pattern="[A-Za-zÀ-ÿ\- ']{2,50}"
+                   pattern="[\p{L}\p{M} '’\-]{2,50}"
                    autocomplete="given-name">
           </div>
           <div class="form-field">
             <label for="nom" data-en="Last name">Nom</label>
             <input id="nom" type="text" name="nom" placeholder="Nom" data-en-placeholder="Last name" required
                    minlength="2" maxlength="50"
-                   pattern="[A-Za-zÀ-ÿ\- ']{2,50}"
+                   pattern="[\p{L}\p{M} '’\-]{2,50}"
                    autocomplete="family-name">
           </div>
         </div>
@@ -380,6 +380,6 @@
 </script>
 
 <script src="/assets/v3/js/analytics.js" defer></script>
-<script src="/assets/v3/js/nav.js?v=3" defer></script>
+<script src="/assets/v3/js/nav.js?v=4" defer></script>
 </body>
 </html>

@@ -727,22 +727,6 @@ body.lightbox-open { overflow: hidden; }
   font-weight: 300;
   text-shadow: 0 1px 20px rgba(0,0,0,0.35);
 }
-.pin-hero-scroll {
-  position: absolute; bottom: 2rem; right: var(--pad-x);
-  color: rgba(255,255,255,0.7); font-size: 0.7rem;
-  letter-spacing: 0.25em; text-transform: uppercase;
-  display: flex; align-items: center; gap: 0.75rem; z-index: 3;
-  transition: opacity 0.4s ease;
-}
-.pin-hero-scroll::after {
-  content: ""; display: block; width: 8px; height: 1px; background: currentColor;
-  animation: pinScrollHint 2s ease-in-out infinite;
-  transform-origin: left;
-}
-@keyframes pinScrollHint {
-  0%, 100% { transform: scaleX(1); }
-  50% { transform: scaleX(1.6); }
-}
 .pin-hero-bg { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .pin-hero-wrap { height: 100vh; }
@@ -783,22 +767,6 @@ body.lightbox-open { overflow: hidden; }
   font-size: clamp(1rem, 1.35vw, 1.15rem);
   line-height: 1.6;
   font-weight: 300;
-}
-
-.pin-hero-scroll {
-  position: absolute; bottom: 2rem; right: var(--pad-x);
-  color: rgba(255,255,255,0.7); font-size: 0.7rem;
-  letter-spacing: 0.25em; text-transform: uppercase;
-  display: flex; align-items: center; gap: 0.75rem; z-index: 2;
-}
-.pin-hero-scroll::after {
-  content: ""; display: block; width: 8px; height: 1px; background: currentColor;
-  animation: pinScrollHint 2s ease-in-out infinite;
-  transform-origin: left;
-}
-@keyframes pinScrollHint {
-  0%, 100% { transform: scaleX(1); }
-  50% { transform: scaleX(1.6); }
 }
 
 /* Contenu blanc qui recouvre l'image fixe */
