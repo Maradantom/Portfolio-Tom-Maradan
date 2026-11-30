@@ -1,5 +1,5 @@
 /* =========================================================
-   StudioTM V3 — Home
+   StudioTM V3 - Home
    Style minimaliste haut de gamme, blanc/noir, Avenir-like
    ========================================================= */
 
@@ -469,6 +469,21 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); }
   .hero { min-height: 560px; }
   .cookie-banner { left: 1rem; right: 1rem; bottom: 1rem; }
   .float-contact { bottom: 1rem; right: 1rem; }
+  /* Image sur tout l'écran (+4rem : zone sous la barre flottante de Safari) et bouton
+     principal aligné avec le bouton contact : 56px de haut, à 1rem du bas visible */
+  .hero {
+    height: calc(100vh + 4rem); height: calc(100lvh + 4rem);
+    padding-bottom: 5rem; padding-bottom: calc(100lvh - 100svh + 5rem);
+  }
+  .hero-cta {
+    display: flex; width: fit-content; max-width: calc(100% + var(--pad-x) - 84px);
+    height: 56px; justify-content: center; padding: 0 1.1rem; letter-spacing: 0.08em;
+  }
+}
+
+/* iPhone zoome sur les champs dont le texte fait moins de 16px */
+@media (max-width: 900px), (pointer: coarse) {
+  input, select, textarea { font-size: 16px !important; }
 }
 
 /* ---------- Motion safe ---------- */

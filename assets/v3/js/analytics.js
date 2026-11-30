@@ -1,5 +1,5 @@
 /* =========================================================
-   StudioTM — Analytics avec consentement RGPD
+   StudioTM - Analytics avec consentement RGPD
    Ne se déclenche QUE si l'utilisateur a accepté les cookies
    =========================================================
    Pour activer GA4 : remplace 'G-XXXXXXXXXX' par ton vrai ID

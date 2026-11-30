@@ -1,5 +1,5 @@
 /* =========================================================
-   StudioTM V3 — Pages Projets (liste + détail)
+   StudioTM V3 - Pages Projets (liste + détail)
    ========================================================= */
 
 /* ---------- Liste projets ---------- */
@@ -290,7 +290,7 @@
    VARIANTES DE LAYOUT PROJET
    ========================================================= */
 
-/* ------------ VARIANTE A — Éditorial par chapitres ------------ */
+/* ------------ VARIANTE A - Éditorial par chapitres ------------ */
 .proj-chapters {
   max-width: var(--max); margin: 0 auto;
   padding: 4rem var(--pad-x);
@@ -358,7 +358,7 @@
   .chapter-num { top: -1rem; font-size: 5rem; }
 }
 
-/* ------------ VARIANTE B — Grille immersive photo ------------ */
+/* ------------ VARIANTE B - Grille immersive photo ------------ */
 .proj-immersive {
   padding: 0;
 }
@@ -380,7 +380,7 @@
   .proj-immersive .col-2 { grid-template-columns: 1fr; }
 }
 
-/* ------------ VARIANTE C — Magazine vertical ------------ */
+/* ------------ VARIANTE C - Magazine vertical ------------ */
 .proj-magazine {
   max-width: 780px;
   margin: 0 auto;
@@ -410,7 +410,7 @@
 }
 
 /* =========================================================
-   STYLE FB3 — Refonte projets
+   STYLE FB3 - Refonte projets
    ========================================================= */
 
 /* --- Liste projets style masonry FB3 --- */
@@ -547,7 +547,7 @@
   margin-bottom: 1.25rem;
 }
 
-/* Galerie libre — masonry colonnes, chaque image à sa proportion naturelle */
+/* Galerie libre - masonry colonnes, chaque image à sa proportion naturelle */
 .fb3-gallery {
   max-width: var(--max);
   margin: 0 auto;
@@ -635,7 +635,7 @@
 
 body.lightbox-open { overflow: hidden; }
 
-/* Classes de cellules conservées pour compatibilité HTML — columns masonry ignore les spans */
+/* Classes de cellules conservées pour compatibilité HTML - columns masonry ignore les spans */
 @media (max-width: 900px) { .fb3-gallery { columns: 2; } }
 @media (max-width: 480px) { .fb3-gallery { columns: 1; } }
 
@@ -816,7 +816,7 @@ body.lightbox-open { overflow: hidden; }
   .pin-hero-bottom { bottom: 3.5rem; }
 }
 
-/* Plus de projets — bas de page */
+/* Plus de projets - bas de page */
 .fb3-more {
   max-width: var(--max); margin: 5rem auto 6rem;
   padding: 0 var(--pad-x);
@@ -830,7 +830,7 @@ body.lightbox-open { overflow: hidden; }
 .fb3-more-grid {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem;
 }
-/* Cartes "Plus de projets" — style pcard-proj (image + infos dessous) */
+/* Cartes "Plus de projets" - style pcard-proj (image + infos dessous) */
 .fb3-more-grid .fb3-card {
   aspect-ratio: unset;
   border-radius: 0;

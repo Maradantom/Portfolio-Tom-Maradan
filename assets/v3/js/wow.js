@@ -1,5 +1,5 @@
 /* =========================================================
-   StudioTM V3 — WOW animations JS
+   StudioTM V3 - WOW animations JS
    Chargé uniquement sur la home V3
    ========================================================= */
 (function () {

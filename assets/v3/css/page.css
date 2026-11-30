@@ -181,10 +181,12 @@
 }
 @media (max-width: 900px) {
   .contact-wrap.contact-split { grid-template-columns: 1fr; padding-top: 51px; }
-  /* L'image occupe exactement la hauteur visible (svh tient compte des barres de Safari) */
+  /* L'image couvre tout l'écran, y compris sous la barre flottante de Safari (+4rem) ;
+     le padding du bas garde le texte dans la partie visible */
   .contact-split .contact-intro {
-    min-height: calc(100vh - 51px); min-height: calc(100svh - 51px);
-    padding: 1.5rem var(--pad-x);
+    min-height: calc(100vh + 4rem - 51px); min-height: calc(100lvh + 4rem - 51px);
+    padding: 1.5rem var(--pad-x) 5.5rem;
+    padding-bottom: calc(100lvh - 100svh + 5.5rem);
   }
   .contact-split .contact-intro .eyebrow { margin-bottom: 0.75rem; }
   .contact-split .contact-intro h1 { margin-bottom: 1rem; }
