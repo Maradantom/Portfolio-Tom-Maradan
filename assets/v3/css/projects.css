@@ -509,7 +509,7 @@
   max-width: var(--max); margin: 0 auto;
   padding: 0 var(--pad-x) 3rem;
 }
-.fb3-title h1 {
+.fb3-title h2 {
   font-size: clamp(2.25rem, 5.5vw, 4.5rem);
   font-weight: 200; line-height: 1.05;
   letter-spacing: -0.02em;

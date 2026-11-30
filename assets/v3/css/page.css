@@ -40,6 +40,7 @@
 .page-body table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.9rem; }
 .page-body th, .page-body td { text-align: left; padding: 0.75rem 1rem; border-bottom: 1px solid var(--line); }
 .page-body th { color: var(--ink); font-weight: 500; }
+@media (max-width: 400px) { .page-body th, .page-body td { padding: 0.6rem 0.4rem; overflow-wrap: anywhere; } }
 
 /* Page Contact */
 .contact-wrap {
