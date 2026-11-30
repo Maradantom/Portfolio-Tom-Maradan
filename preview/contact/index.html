@@ -31,7 +31,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@200;300;400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/assets/v3/css/home.css?v=22">
-  <link rel="stylesheet" href="/assets/v3/css/page.css?v=5">
+  <link rel="stylesheet" href="/assets/v3/css/page.css?v=7">
 
   <script type="application/ld+json">
   {
@@ -153,9 +153,25 @@
           </div>
           <div class="form-field">
             <label for="telephone" data-en="Phone">Téléphone</label>
-            <input id="telephone" type="tel" name="telephone" placeholder="06 12 34 56 78" required
-                   pattern="^(?:(?:\+|00)33[\s.\-]?(?:\(0\)[\s.\-]?)?|0)[1-9](?:[\s.\-]?\d{2}){4}$"
-                   inputmode="tel" autocomplete="tel">
+            <div class="phone-row">
+              <select id="indicatif" aria-label="Indicatif du pays">
+                <option value="+33" selected>FR +33</option>
+                <option value="+32">BE +32</option>
+                <option value="+41">CH +41</option>
+                <option value="+352">LU +352</option>
+                <option value="+377">MC +377</option>
+                <option value="+49">DE +49</option>
+                <option value="+34">ES +34</option>
+                <option value="+39">IT +39</option>
+                <option value="+44">GB +44</option>
+                <option value="+351">PT +351</option>
+                <option value="+31">NL +31</option>
+                <option value="+1">US/CA +1</option>
+                <option value="" data-en="Other">Autre</option>
+              </select>
+              <input id="telephone" type="tel" name="telephone" placeholder="6 12 34 56 78" required
+                     maxlength="24" inputmode="tel" autocomplete="tel">
+            </div>
           </div>
         </div>
         <div class="form-field">
@@ -227,7 +243,6 @@
     const errorsFr = {
       nom:       "Indiquez votre nom (2 à 50 caractères).",
       prenom:    "Indiquez votre prénom (2 à 50 caractères).",
-      telephone: "Numéro français à 10 chiffres (ex : 06 12 34 56 78).",
       email:     "Adresse email invalide (ex : prenom@exemple.com).",
       sujet:     "Le sujet doit faire entre 3 et 100 caractères.",
       message:   "Le message doit faire entre 10 et 2000 caractères."
@@ -236,18 +251,96 @@
     const errorsEn = {
       nom:       "Please enter your last name (2 to 50 characters).",
       prenom:    "Please enter your first name (2 to 50 characters).",
-      telephone: "10-digit French number (e.g. 06 12 34 56 78).",
       email:     "Invalid email address (e.g. name@example.com).",
       sujet:     "The subject must be 3 to 100 characters long.",
       message:   "The message must be 10 to 2000 characters long."
     };
     const isEn = () => document.documentElement.lang === 'en';
 
+    // Téléphone : indicatif au choix, chiffres groupés selon le pays.
+    // "zero" : pays où le 0 initial du numéro national disparaît après l'indicatif.
+    const PAYS = {
+      '+33':  { groupes: [1,2,2,2,2], min: 9,  max: 9,  zero: true, ex: '6 12 34 56 78' },
+      '+32':  { groupes: d => d[0] === '4' ? [3,2,2,2] : [1,3,2,2], min: 8, max: 9, zero: true, ex: '470 12 34 56' },
+      '+41':  { groupes: [2,3,2,2],   min: 9,  max: 9,  zero: true, ex: '79 123 45 67' },
+      '+352': { groupes: [3,3,3],     min: 6,  max: 11, ex: '621 123 456' },
+      '+377': { groupes: [2,2,2,2],   min: 8,  max: 9,  ex: '93 12 34 56' },
+      '+49':  { groupes: [3,4,4],     min: 7,  max: 13, zero: true, ex: '151 2345 6789' },
+      '+34':  { groupes: [3,2,2,2],   min: 9,  max: 9,  ex: '612 34 56 78' },
+      '+39':  { groupes: [3,3,4],     min: 6,  max: 11, ex: '312 345 6789' },
+      '+44':  { groupes: [4,6],       min: 9,  max: 10, zero: true, ex: '7400 123456' },
+      '+351': { groupes: [3,3,3],     min: 9,  max: 9,  ex: '912 345 678' },
+      '+31':  { groupes: [1,4,4],     min: 9,  max: 9,  zero: true, ex: '6 1234 5678' },
+      '+1':   { groupes: [3,3,4],     min: 10, max: 10, ex: '201 555 0123' },
+      '':     { ex: '+61 412 345 678' }
+    };
     const phone = form.querySelector('[name="telephone"]');
-    phone.addEventListener('blur', () => phone.value = phone.value.replace(/[\s.\-]+/g, ' ').trim());
+    const pays = document.getElementById('indicatif');
+    const chiffres = (v) => v.replace(/\D/g, '');
+    const grouper = (d, tailles) => {
+      const blocs = [];
+      let i = 0;
+      for (const n of tailles) { if (i >= d.length) break; blocs.push(d.slice(i, i += n)); }
+      if (i < d.length) blocs.push(d.slice(i));
+      return blocs.join(' ');
+    };
+
+    const formaterTel = () => {
+      let v = phone.value;
+      let curseur = chiffres(v.slice(0, phone.selectionStart)).length;
+      // Numéro collé ou rempli automatiquement avec son indicatif
+      const complet = v.replace(/[^\d+]/g, '').replace(/^00/, '+');
+      if (complet.startsWith('+')) {
+        const code = Object.keys(PAYS).find(c => c && complet.startsWith(c) && complet.length > c.length);
+        if (!code) return;
+        pays.value = code;
+        phone.placeholder = PAYS[code].ex;
+        v = complet.slice(code.length);
+        curseur = v.length;
+      }
+      const p = PAYS[pays.value];
+      const d = chiffres(v);
+      if (!pays.value || d.startsWith('00')) return;
+      const avecZero = p.zero && d.startsWith('0');
+      let tailles = typeof p.groupes === 'function' ? p.groupes(avecZero ? d.slice(1) : d) : p.groupes;
+      if (avecZero) tailles = [tailles[0] + 1, ...tailles.slice(1)];
+      phone.value = grouper(d, tailles);
+      if (document.activeElement === phone) {
+        let pos = 0;
+        for (let n = 0; n < curseur && pos < phone.value.length; pos++) if (/\d/.test(phone.value[pos])) n++;
+        phone.setSelectionRange(pos, pos);
+      }
+    };
+    // En quittant le champ : retrait du 0 inutile après l'indicatif
+    const finaliserTel = () => {
+      const v = phone.value.trim();
+      if (/^(\+|00)/.test(v)) { formaterTel(); if (/^(\+|00)/.test(phone.value.trim())) pays.value = ''; }
+      if (PAYS[pays.value].zero) phone.value = phone.value.replace(/^\s*0/, '');
+      formaterTel();
+    };
+    const telValide = () => {
+      const p = PAYS[pays.value];
+      const v = phone.value.trim();
+      const d = chiffres(v);
+      if (!pays.value) return /^\+[1-9][\d .\-()]*$/.test(v) && d.length >= 7 && d.length <= 15;
+      return /^[\d .\-()]+$/.test(v) && !(p.zero && d.startsWith('0')) && d.length >= p.min && d.length <= p.max;
+    };
+    const erreurTel = () => {
+      const ex = PAYS[pays.value].ex;
+      if (!pays.value) return (isEn() ? 'Enter the number with its country code (e.g. ' : 'Saisissez le numéro avec son indicatif (ex : ') + ex + ').';
+      return (isEn() ? 'Incomplete or invalid number (e.g. ' : 'Numéro incomplet ou incorrect (ex : ') + ex + ').';
+    };
+    phone.addEventListener('input', formaterTel);
+    phone.addEventListener('blur', finaliserTel);
+    pays.addEventListener('change', () => {
+      phone.placeholder = PAYS[pays.value].ex;
+      phone.setCustomValidity('');
+      formaterTel();
+    });
 
     const checkField = (f) => {
       f.setCustomValidity('');
+      if (f === phone) { if (!telValide()) f.setCustomValidity(erreurTel()); return; }
       if (!f.checkValidity()) f.setCustomValidity((isEn() ? errorsEn : errorsFr)[f.name] || (isEn() ? 'Invalid field.' : 'Champ invalide.'));
     };
     form.querySelectorAll('input, textarea').forEach(f => {
@@ -259,12 +352,15 @@
       e.preventDefault();
       if (sending) return;
       if (form.querySelector('[name="_gotcha"]').value) return;
+      finaliserTel();
       form.querySelectorAll('input, textarea').forEach(checkField);
       if (!form.checkValidity()) { form.reportValidity(); return; }
       sending = true;
       btn.disabled = true;
       btn.classList.add('loading');
-      fetch('https://formulaire.studiotm.fr/envoi.php', { method: 'POST', body: new FormData(form) })
+      const donnees = new FormData(form);
+      donnees.set('telephone', (pays.value + ' ' + phone.value).replace(/[().\-\s]+/g, ' ').trim());
+      fetch('https://formulaire.studiotm.fr/envoi.php', { method: 'POST', body: donnees })
         .then((res) => {
           if (!res.ok) throw new Error('HTTP ' + res.status);
           form.reset();

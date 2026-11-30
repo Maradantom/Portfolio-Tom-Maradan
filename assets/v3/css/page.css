@@ -120,6 +120,14 @@
 .form-field input:invalid:not(:placeholder-shown),
 .form-field textarea:invalid:not(:placeholder-shown) { border-bottom-color: #b23a3a; }
 .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; }
+.phone-row { display: flex; gap: 0.75rem; }
+.phone-row select {
+  -webkit-appearance: none; appearance: none; font: inherit; font-size: 0.95rem; color: var(--ink); cursor: pointer;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' fill='none' stroke='%23666'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right center / 10px 6px;
+  border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 0.65rem 1.1rem 0.65rem 0;
+}
+.phone-row select:focus { outline: none; border-bottom-color: var(--ink); }
+.phone-row input { flex: 1; min-width: 0; }
 .contact-form-card button[type="submit"] {
   display: inline-flex; align-items: center; gap: 0.85rem;
   margin-top: 1rem;

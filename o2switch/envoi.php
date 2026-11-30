@@ -47,7 +47,7 @@ $nomValide = '/^[\p{L}\p{M} \'’\-]{2,50}$/uD';
 $valide = preg_match($nomValide, $prenom)
   && preg_match($nomValide, $nom)
   && strlen($email) <= 100 && filter_var($email, FILTER_VALIDATE_EMAIL)
-  && preg_match('/^(?:(?:\+|00)33[\s.\-]?(?:\(0\)[\s.\-]?)?|0)[1-9](?:[\s.\-]?\d{2}){4}$/D', $telephone)
+  && preg_match('/^(?:\+|0)[1-9](?:[ .\-]?[0-9]){5,14}$/D', $telephone) // avec indicatif (+33 6 12 ...) ou 06 12 ...
   && $longueur($sujet, 3, 100) && !preg_match('/[\x00-\x1F\x7F]/', $sujet)
   && $longueur($message, 10, 2000);
 if (!$valide) repondre(422, false);
