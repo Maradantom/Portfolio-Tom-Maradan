@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>StudioTM - Tableau de bord</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Nunito Sans', sans-serif; background: #f5f5f3; color: #0d0d0d; line-height: 1.5; }
+    [hidden] { display: none !important; }
+    .gate { min-height: 100vh; display: grid; place-content: center; gap: .75rem; padding: 1.5rem; text-align: center; }
+    .gate input, .gate button { font: inherit; font-size: 1rem; padding: .75rem 1rem; border: 1px solid #0d0d0d; width: 260px; }
+    .gate button { background: #0d0d0d; color: #fff; cursor: pointer; }
+    .gate p { color: #b00020; min-height: 1.5em; }
+    main { max-width: 960px; margin: 0 auto; padding: 3rem 1.5rem; }
+    h1 { font-weight: 300; font-size: 2rem; margin-bottom: 2rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    section { background: #fff; border: 1px solid #e3e3e0; padding: 1.5rem; }
+    h2 { font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; margin-bottom: 1rem; }
+    ul { list-style: none; }
+    li a { display: block; padding: .45rem 0; color: inherit; text-decoration: none; border-bottom: 1px solid #eee; }
+    li a:hover { text-decoration: underline; }
+    .note { font-size: .85rem; color: #666; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <form class="gate" id="gate">
+    <h1>StudioTM</h1>
+    <input type="password" id="pwd" placeholder="Mot de passe" autocomplete="current-password" autofocus>
+    <button type="submit">Entrer</button>
+    <p id="err" role="alert"></p>
+  </form>
+
+  <main id="app" hidden>
+    <h1>Tableau de bord</h1>
+    <div class="grid">
+      <section>
+        <h2>Statistiques</h2>
+        <ul>
+          <li><a href="https://analytics.google.com/" target="_blank" rel="noopener">Visiteurs (Google Analytics)</a></li>
+          <li><a href="https://search.google.com/search-console" target="_blank" rel="noopener">Recherche Google (Search Console)</a></li>
+          <li><a href="https://business.google.com/" target="_blank" rel="noopener">Fiche Google Business</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Devis et factures</h2>
+        <ul>
+          <li><a href="/admin/devis/">Créer un devis ou une facture</a></li>
+        </ul>
+        <p class="note">Les documents sont enregistrés dans ce navigateur uniquement.</p>
+      </section>
+      <section>
+        <h2>Projets en ligne</h2>
+        <ul>
+        <li><a href="/preview/projets/algor-jonage/" target="_blank" rel="noopener">Surélévation Algor - Surélévation</a></li>
+        <li><a href="/preview/projets/villa-vue-lac/" target="_blank" rel="noopener">Villa Vue Lac - Construction neuve</a></li>
+        <li><a href="/preview/projets/chalet-megeve/" target="_blank" rel="noopener">Chalet Megève - Chalet</a></li>
+        <li><a href="/preview/projets/visualiser-la-matiere/" target="_blank" rel="noopener">Visualiser la matière - Présentation 3D</a></li>
+        <li><a href="/preview/projets/showroom/" target="_blank" rel="noopener">Showroom Samples Room - Tertiaire</a></li>
+        <li><a href="/preview/projets/villa-annecy/" target="_blank" rel="noopener">Villa Annecy - Rénovation d'un hangar</a></li>
+        <li><a href="/preview/projets/maison/" target="_blank" rel="noopener">Maison La Biolle - Construction</a></li>
+        <li><a href="/preview/projets/appartement-lyon/" target="_blank" rel="noopener">Shelter - Appartement Lyon - Rénovation</a></li>
+        <li><a href="/preview/projets/escalier/" target="_blank" rel="noopener">Escalier sur mesure - Conception</a></li>
+        </ul>
+        <p class="note">Ajouter un projet depuis cette page : à venir.</p>
+      </section>
+      <section>
+        <h2>Le site</h2>
+        <ul>
+          <li><a href="/preview/" target="_blank" rel="noopener">Voir le site (V3)</a></li>
+          <li><a href="/preview/contact/" target="_blank" rel="noopener">Formulaire de contact</a></li>
+          <li><a href="https://github.com/Maradantom/Portfolio-Tom-Maradan" target="_blank" rel="noopener">Fichiers du site (GitHub)</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // Même mot de passe et même session que l'outil devis
+    const PWD_HASH = 'cb98aae9699415ea2c0885fb17244fdd70ed4a8538dc805c27af29eea7708b20';
+    const unlock = () => { document.getElementById('gate').hidden = true; document.getElementById('app').hidden = false; };
+    if (sessionStorage.getItem('stm-auth') === '1') unlock();
+    document.getElementById('gate').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('pwd');
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input.value));
+      const hash = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      input.value = '';
+      if (hash !== PWD_HASH) { document.getElementById('err').textContent = 'Mot de passe incorrect'; return; }
+      sessionStorage.setItem('stm-auth', '1');
+      unlock();
+    });
+  </script>
+</body>
+</html>
