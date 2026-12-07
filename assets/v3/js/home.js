@@ -103,7 +103,7 @@
       'foot.baseline':"StudioTM - Studio d'architecture d'intérieur basé à Lyon. Plans, 3D, rénovation, suivi de chantier.",
       'foot.site':'Site','foot.form':'Formulaire','foot.follow':'Suivre','foot.rights':'Tous droits réservés.','foot.legal':'Mentions légales','foot.privacy':'Politique de confidentialité','foot.cgv':'CGV','foot.cookies':'Gérer les cookies',
       'fc.wa':'WhatsApp','fc.mail':'Email','fc.tel':'Téléphone',
-      'ck.title':"Un espace pensé jusqu'aux détails.",
+      'ck.title':'Cookies et confidentialité','ck.more':'En savoir plus',
       'ck.p':"StudioTM utilise des cookies de mesure d'audience pour comprendre le nombre de visiteurs, le temps passé sur chaque page et les projets qui vous intéressent. Aucune donnée n'est revendue.",
       'ck.no':'Refuser','ck.yes':'Accepter'
     },
@@ -134,7 +134,7 @@
       'foot.baseline':"StudioTM - Interior architecture studio based in Lyon. Drawings, 3D, renovation, site supervision.",
       'foot.site':'Site','foot.form':'Form','foot.follow':'Follow','foot.rights':'All rights reserved.','foot.legal':'Legal notice','foot.privacy':'Privacy policy','foot.cgv':'Terms','foot.cookies':'Cookie settings',
       'fc.wa':'WhatsApp','fc.mail':'Email','fc.tel':'Phone',
-      'ck.title':'A space designed down to the details.',
+      'ck.title':'Cookies and privacy','ck.more':'Learn more',
       'ck.p':"StudioTM uses audience-measurement cookies to understand the number of visitors, the time spent on each page and the projects you care about. No data is ever sold.",
       'ck.no':'Decline','ck.yes':'Accept'
     }

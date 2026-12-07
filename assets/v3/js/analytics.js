@@ -75,8 +75,9 @@
     const en = read('stm_lang') === 'en' && !!document.querySelector('.lang-toggle button[data-lang]');
     document.body.insertAdjacentHTML('beforeend', `
       <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookies">
-        <h4 data-fr="Un espace pensé jusqu'aux détails." data-en="A space designed down to the details.">${en ? 'A space designed down to the details.' : "Un espace pensé jusqu'aux détails."}</h4>
+        <h4 data-fr="Cookies et confidentialité" data-en="Cookies and privacy">${en ? 'Cookies and privacy' : 'Cookies et confidentialité'}</h4>
         <p data-fr="StudioTM utilise des cookies de mesure d'audience pour comprendre le nombre de visiteurs, le temps passé sur chaque page et les projets qui vous intéressent. Aucune donnée n'est revendue." data-en="StudioTM uses audience-measurement cookies to understand the number of visitors, the time spent on each page and the projects you care about. No data is ever sold.">${en ? 'StudioTM uses audience-measurement cookies to understand the number of visitors, the time spent on each page and the projects you care about. No data is ever sold.' : "StudioTM utilise des cookies de mesure d'audience pour comprendre le nombre de visiteurs, le temps passé sur chaque page et les projets qui vous intéressent. Aucune donnée n'est revendue."}</p>
+        <p style="margin-top:-0.5rem;"><a href="/politique-confidentialite/" style="color:inherit;text-decoration:underline;" data-fr="En savoir plus" data-en="Learn more">${en ? 'Learn more' : 'En savoir plus'}</a></p>
         <div class="buttons">
           <button class="decline" type="button" data-fr="Refuser" data-en="Decline">${en ? 'Decline' : 'Refuser'}</button>
           <button class="accept" type="button" data-fr="Accepter" data-en="Accept">${en ? 'Accept' : 'Accepter'}</button>
