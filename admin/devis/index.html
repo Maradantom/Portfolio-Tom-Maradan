@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>StudioTM — Devis</title>
+  <title>StudioTM - Devis</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 
   <!-- Librairies pour export PDF (single page A4 garanti) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -28,237 +28,82 @@
     button, input, textarea, select { font-family: inherit; font-size: inherit; color: inherit; }
 
     /* ============================================================
-       AUTH GATE
+       INTERFACE (même style que le tableau de bord)
        ============================================================ */
-    .auth-gate {
-      position: fixed; inset: 0;
-      background: #111;
-      display: flex; align-items: center; justify-content: center;
-      z-index: 9999;
-    }
+    :root { --ink: #0d0d0d; --soft: #6b6b66; --paper: #f4f3f0; --line: #e4e2dc; }
+    html, body { background: var(--paper); }
+    .auth-gate, .topbar, .form-panel, .modal-overlay, .save-toast { font-family: 'Nunito Sans', sans-serif; }
+    :focus-visible { outline: 2px solid #8a7a5c; outline-offset: 2px; }
+    a { color: inherit; text-decoration: none; }
+
+    .auth-gate { position: fixed; inset: 0; display: grid; place-items: center; padding: 1.5rem; z-index: 9999; background: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.65)), url('/photosite/og/accueil.jpg') center / cover; }
     .auth-gate.hidden { display: none; }
-    .auth-box {
-      background: #fff;
-      padding: 2.5rem 2rem;
-      border-radius: 12px;
-      width: 100%; max-width: 360px;
-      text-align: center;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-    }
-    .auth-box h1 { font-size: 1.3rem; font-weight: 600; margin-bottom: 0.4rem; letter-spacing: 0.3px; }
-    .auth-box p { color: #777; font-size: 0.85rem; margin-bottom: 1.5rem; }
-    .auth-box input {
-      width: 100%; padding: 0.75rem 1rem;
-      border: 1px solid #ddd; border-radius: 8px;
-      font-size: 16px; margin-bottom: 0.6rem;
-      outline: none; transition: border-color 0.2s;
-    }
-    .auth-box input:focus { border-color: #111; }
-    .auth-box button {
-      width: 100%; padding: 0.75rem;
-      background: #111; color: #fff; border: none;
-      border-radius: 8px; font-weight: 600; cursor: pointer;
-      transition: background 0.2s;
-    }
-    .auth-box button:hover { background: #333; }
-    .auth-error { color: #c00; font-size: 0.8rem; margin-top: 0.5rem; min-height: 1em; }
+    .auth-box { width: 100%; max-width: 340px; display: grid; gap: .75rem; text-align: center; color: #fff; }
+    .auth-box img { height: 34px; margin: 0 auto 1.5rem; filter: invert(1); }
+    .auth-box input, .auth-box button { font-size: 1rem; padding: .9rem 1.2rem; border-radius: 999px; text-align: center; }
+    .auth-box input { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.45); color: #fff; }
+    .auth-box input::placeholder { color: rgba(255,255,255,.75); }
+    .auth-box button { background: #fff; border: 0; color: var(--ink); font-weight: 600; cursor: pointer; }
+    .auth-box a { font-size: .9rem; opacity: .85; }
+    .auth-error { color: #ffb4b4; font-size: .85rem; min-height: 1.2em; }
 
-    /* ============================================================
-       TOP BAR
-       ============================================================ */
-    .topbar {
-      background: #fff;
-      border-bottom: 1px solid #e5e5e5;
-      padding: 0.9rem 1.5rem;
-      display: flex; align-items: center; justify-content: space-between;
-      position: sticky; top: 0; z-index: 100;
-    }
-    .topbar-left { display: flex; align-items: center; gap: 1rem; }
-    .topbar-logo { height: 26px; width: auto; display: block; }
-    .topbar-sep { color: #ccc; }
-    .topbar-title { font-size: 0.95rem; color: #666; }
-    .topbar-actions { display: flex; gap: 0.5rem; }
-    .btn {
-      padding: 0.55rem 1rem;
-      border: 1px solid #ddd;
-      background: #fff;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .btn:hover { background: #f5f5f5; border-color: #bbb; }
-    .btn-primary { background: #111; color: #fff; border-color: #111; }
-    .btn-primary:hover { background: #333; border-color: #333; }
-    .btn-danger:hover { background: #fee; border-color: #f99; color: #c00; }
+    .topbar { background: var(--ink); color: #fff; height: 68px; padding: 0 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; position: sticky; top: 0; z-index: 100; }
+    .topbar-left, .topbar-actions { display: flex; align-items: center; gap: .5rem; }
+    .topbar-logo { height: 22px; width: auto; filter: invert(1); margin-left: .75rem; }
+    .btn { padding: .55rem 1.1rem; border: 1px solid #ccc9c0; background: transparent; border-radius: 999px; font-size: .88rem; cursor: pointer; white-space: nowrap; transition: background .15s, color .15s; display: inline-flex; align-items: center; gap: .4rem; }
+    .btn:hover { background: var(--ink); color: #fff; }
+    .topbar .btn { border-color: rgba(255,255,255,.3); color: #fff; }
+    .topbar .btn:hover { background: #fff; color: var(--ink); }
+    .topbar .btn-primary { background: #fff; border-color: #fff; color: var(--ink); font-weight: 600; }
+    .topbar .btn-primary:hover { background: #ddd9cf; }
 
-    /* ============================================================
-       LAYOUT : 2 COLONNES
-       ============================================================ */
-    .layout {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 1.5rem;
-      padding: 1.5rem;
-      max-width: 1500px;
-      margin: 0 auto;
-      align-items: start;
-    }
-    @media (max-width: 900px) {
-      .layout { grid-template-columns: 1fr; }
-    }
+    .alerte { grid-column: 1 / -1; background: #fff4d6; border: 1px solid #e8d28a; border-radius: 12px; padding: .75rem 1.1rem; font-family: 'Nunito Sans', sans-serif; font-size: .9rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .alerte[hidden] { display: none; }
 
-    /* ============================================================
-       FORM PANEL
-       ============================================================ */
-    .form-panel {
-      background: #fff;
-      border-radius: 12px;
-      padding: 1.3rem;
-      position: sticky; top: 80px;
-      max-height: calc(100vh - 100px);
-      overflow: auto;
-      border: 1px solid #e5e5e5;
-      width: 380px;
-      min-width: 320px;
-      max-width: 800px;
-      resize: horizontal;
-    }
-    @media (max-width: 900px) {
-      .form-panel { position: static; max-height: none; }
-    }
+    .layout { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; padding: 1.5rem; max-width: 1500px; margin: 0 auto; align-items: start; }
 
-    /* ============================================================
-       📱 RESPONSIVE MOBILE
-       ============================================================ */
-    @media (max-width: 900px) {
-      .layout { padding: 0.7rem; gap: 0.9rem; }
-
-      /* Topbar compact : cache titre, wrap boutons */
-      .topbar { padding: 0.6rem 0.8rem; flex-wrap: wrap; gap: 0.5rem; }
-      .topbar-title, .topbar-sep { display: none; }
-      .topbar-actions { flex-wrap: wrap; gap: 0.3rem; }
-      .btn { padding: 0.45rem 0.7rem; font-size: 0.75rem; }
-
-      /* Inputs 16px pour éviter le zoom auto iOS Safari */
-      .form-panel input,
-      .form-panel textarea,
-      .form-panel select,
-      .ligne-item input,
-      .ligne-item textarea,
-      .ligne-item select {
-        font-size: 16px;
-      }
-
-      /* Preview A4 scaled pour tenir sur mobile
-         .exporting = classe posée pendant l'export PDF → annule le zoom pour éviter le double rendu */
-      .preview-wrapper { display: block; overflow: hidden; }
-      .devis-page:not(.exporting) {
-        zoom: 0.55;
-        transform-origin: top left;
-      }
-    }
-
-    @media (max-width: 500px) {
-      .topbar-logo { height: 22px; }
-      .btn { padding: 0.4rem 0.55rem; font-size: 0.72rem; }
-      .form-panel { padding: 1rem; }
-      .devis-page:not(.exporting) { zoom: 0.42; }
-    }
-
-    @media (max-width: 380px) {
-      .devis-page:not(.exporting) { zoom: 0.36; }
-    }
-    .form-panel h2 {
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: #999;
-      margin: 1.5rem 0 0.7rem;
-      padding-bottom: 0.4rem;
-      border-bottom: 1px solid #eee;
-    }
-    .form-panel h2:first-child { margin-top: 0; }
-    .form-panel label {
-      display: block;
-      font-size: 0.75rem;
-      color: #666;
-      margin: 0.6rem 0 0.2rem;
-      font-weight: 500;
-    }
-    .form-panel input, .form-panel textarea, .form-panel select {
-      width: 100%;
-      padding: 0.55rem 0.7rem;
-      border: 1px solid #ddd;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      background: #fafafa;
-      transition: all 0.15s;
-    }
-    .form-panel input:focus, .form-panel textarea:focus, .form-panel select:focus {
-      outline: none; border-color: #111; background: #fff;
-    }
+    .form-panel { position: sticky; top: 90px; max-height: calc(100vh - 110px); overflow: auto; width: 400px; min-width: 320px; max-width: 800px; resize: horizontal; padding-right: .25rem; }
+    .sec { background: #fff; border-radius: 14px; margin-bottom: .6rem; padding: 0 1.1rem; }
+    .sec[open] { padding-bottom: 1.1rem; }
+    .sec summary { list-style: none; cursor: pointer; padding: .95rem 0; font-size: 1.02rem; display: flex; justify-content: space-between; align-items: center; }
+    .sec summary::-webkit-details-marker { display: none; }
+    .sec summary::after { content: '+'; color: var(--soft); font-size: 1.2rem; }
+    .sec[open] summary::after { content: '-'; }
+    .form-panel label { display: block; font-size: .8rem; color: var(--soft); margin: .7rem 0 .25rem; }
+    .form-panel input, .form-panel textarea, .form-panel select { width: 100%; padding: .6rem .75rem; border: 1px solid var(--line); border-radius: 10px; font-size: .9rem; background: #fbfaf8; }
+    .form-panel input:focus, .form-panel textarea:focus, .form-panel select:focus { outline: none; border-color: var(--ink); background: #fff; }
     .form-panel textarea { resize: vertical; min-height: 60px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
-    .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+    .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .5rem; }
 
-    /* Autocomplete adresse */
     .autocomplete-wrap { position: relative; }
-    .autocomplete-list {
-      position: absolute;
-      top: 100%; left: 0; right: 0;
-      background: #fff;
-      border: 1px solid #ddd;
-      border-radius: 6px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-      max-height: 220px; overflow-y: auto;
-      z-index: 50; margin-top: 2px;
-    }
-    .autocomplete-item {
-      padding: 0.55rem 0.7rem;
-      font-size: 0.82rem;
-      cursor: pointer;
-      border-bottom: 1px solid #f0f0f0;
-    }
-    .autocomplete-item:last-child { border-bottom: none; }
-    .autocomplete-item:hover { background: #f5f5f5; }
-    .autocomplete-item .city { color: #999; font-size: 0.75rem; }
+    .autocomplete-list { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.12); max-height: 220px; overflow-y: auto; z-index: 50; margin-top: 2px; }
+    .autocomplete-item { padding: .55rem .75rem; font-size: .85rem; cursor: pointer; border-bottom: 1px solid #f0f0f0; }
+    .autocomplete-item:hover { background: var(--paper); }
+    .autocomplete-item .city { color: var(--soft); font-size: .78rem; }
 
-    /* Lignes prestations dans l'éditeur */
-    .ligne-item {
-      background: #fafafa;
-      padding: 0.7rem;
-      border-radius: 8px;
-      margin-bottom: 0.5rem;
-      border: 1px solid #eee;
-    }
-    .ligne-item-header {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 0.4rem;
-    }
-    .ligne-num { font-size: 0.7rem; color: #999; font-weight: 600; }
-    .ligne-remove {
-      background: none; border: none;
-      color: #c00; cursor: pointer;
-      font-size: 0.75rem;
-      padding: 0.2rem 0.5rem; border-radius: 4px;
-    }
+    .ligne-item { background: var(--paper); padding: .75rem; border-radius: 12px; margin-bottom: .5rem; }
+    .ligne-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: .4rem; }
+    .ligne-num { font-size: .75rem; color: var(--soft); font-weight: 600; }
+    .ligne-remove { background: none; border: 0; color: #b00020; cursor: pointer; font-size: .78rem; padding: .2rem .5rem; border-radius: 6px; }
     .ligne-remove:hover { background: #fee; }
-    .ligne-item input, .ligne-item textarea, .ligne-item select {
-      background: #fff; margin-bottom: 0.3rem;
+    .ligne-item input, .ligne-item textarea, .ligne-item select { background: #fff; margin-bottom: .3rem; }
+    .ligne-add { width: 100%; padding: .65rem; border: 1px dashed #bbb7ad; background: transparent; border-radius: 10px; cursor: pointer; font-size: .88rem; margin-top: .4rem; }
+    .ligne-add:hover { border-color: var(--ink); }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; padding: .7rem; gap: .9rem; }
+      .topbar { height: auto; padding: .6rem .7rem; flex-wrap: wrap; position: static; }
+      .topbar-actions { flex-wrap: wrap; gap: .35rem; }
+      .btn { padding: .45rem .75rem; font-size: .78rem; }
+      .form-panel { position: static; max-height: none; width: 100%; min-width: 0; max-width: none; resize: none; }
+      .form-panel input, .form-panel textarea, .form-panel select { font-size: 16px; }
+      /* .exporting = pendant l'export PDF, annule le zoom pour éviter le double rendu */
+      .preview-wrapper { display: block; overflow: hidden; }
+      .devis-page:not(.exporting) { zoom: 0.55; transform-origin: top left; }
     }
-    .ligne-add {
-      width: 100%;
-      padding: 0.55rem;
-      border: 1px dashed #ccc;
-      background: transparent;
-      border-radius: 6px;
-      color: #666; cursor: pointer;
-      font-size: 0.85rem; margin-top: 0.4rem;
-    }
-    .ligne-add:hover { border-color: #111; color: #111; background: #f5f5f5; }
+    @media (max-width: 500px) { .devis-page:not(.exporting) { zoom: 0.42; } }
+    @media (max-width: 380px) { .devis-page:not(.exporting) { zoom: 0.36; } }
 
     /* ============================================================
        PREVIEW = le devis rendu (imprimable)
@@ -500,7 +345,7 @@
     @media print {
       @page { size: A4; margin: 0; }
       html, body { background: #fff !important; height: auto !important; }
-      .topbar, .form-panel, .auth-gate, .save-toast, .modal-overlay { display: none !important; }
+      .topbar, .form-panel, .auth-gate, .save-toast, .modal-overlay, .alerte { display: none !important; }
       .layout { display: block !important; padding: 0 !important; max-width: none !important; margin: 0 !important; }
       .preview-wrapper { display: block !important; gap: 0 !important; }
       .devis-page {
@@ -522,107 +367,28 @@
     }
 
     /* ============================================================
-       MODAL — Liste des devis sauvegardés
+       MES DOCUMENTS + MESSAGE
        ============================================================ */
-    .modal-overlay {
-      position: fixed; inset: 0;
-      background: rgba(0,0,0,0.55);
-      display: none;
-      align-items: center; justify-content: center;
-      z-index: 500;
-      padding: 2rem;
-    }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: none; align-items: center; justify-content: center; z-index: 500; padding: 1rem; }
     .modal-overlay.show { display: flex; }
-    .modal-content {
-      background: #fff;
-      border-radius: 12px;
-      width: 100%;
-      max-width: 680px;
-      max-height: 85vh;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-    }
-    .modal-header {
-      padding: 1rem 1.3rem;
-      border-bottom: 1px solid #eee;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .modal-header h2 { font-size: 1rem; font-weight: 600; letter-spacing: 0.3px; }
-    .modal-close {
-      background: none; border: none;
-      font-size: 1.4rem; cursor: pointer;
-      color: #999; padding: 0 0.3rem;
-    }
-    .modal-close:hover { color: #111; }
-    .modal-body {
-      overflow-y: auto;
-      padding: 0.7rem;
-      flex: 1;
-    }
-    .modal-footer {
-      padding: 0.8rem 1.3rem;
-      border-top: 1px solid #eee;
-      display: flex;
-      gap: 0.5rem;
-      justify-content: space-between;
-      align-items: center;
-      background: #fafafa;
-    }
-    .modal-footer-info { font-size: 0.75rem; color: #999; }
-    .modal-footer-actions { display: flex; gap: 0.5rem; }
-    .devis-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.7rem 0.9rem;
-      border-radius: 8px;
-      border: 1px solid #eee;
-      margin-bottom: 0.4rem;
-      gap: 0.8rem;
-    }
-    .devis-row:hover { background: #fafafa; border-color: #ddd; }
-    .devis-row-info { flex: 1; min-width: 0; }
-    .devis-row-num { font-weight: 600; font-size: 0.88rem; }
-    .devis-row-meta { color: #666; font-size: 0.75rem; margin-top: 0.15rem; }
-    .devis-row-actions { display: flex; gap: 0.3rem; flex-shrink: 0; }
-    .devis-row-actions button {
-      padding: 0.35rem 0.7rem;
-      border: 1px solid #ddd;
-      background: #fff;
-      border-radius: 6px;
-      font-size: 0.72rem;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .devis-row-actions button:hover { background: #f5f5f5; border-color: #bbb; }
-    .devis-row-actions .del:hover { background: #fee; border-color: #f99; color: #c00; }
-    .empty-list {
-      text-align: center; color: #999;
-      padding: 2rem 1rem;
-      font-size: 0.85rem;
-    }
+    .modal-content { background: var(--paper); border-radius: 18px; width: 100%; max-width: 700px; max-height: 85vh; overflow: hidden; display: flex; flex-direction: column; }
+    .modal-header { padding: 1rem 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .modal-header h2 { font-size: 1.3rem; font-weight: 300; }
+    .modal-body { overflow-y: auto; padding: 0 1.25rem 1rem; flex: 1; }
+    .modal-footer { padding: .9rem 1.25rem; background: #fff; display: flex; gap: .75rem; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    .modal-footer-info { font-size: .8rem; color: var(--soft); max-width: 300px; }
+    .modal-footer-actions { display: flex; gap: .4rem; flex-wrap: wrap; }
+    .devis-row { background: #fff; display: flex; justify-content: space-between; align-items: center; padding: .85rem 1rem; border-radius: 14px; margin-bottom: .5rem; gap: .8rem; flex-wrap: wrap; }
+    .devis-row-info { flex: 1; min-width: 180px; }
+    .devis-row-num { font-weight: 600; font-size: .95rem; }
+    .devis-row-meta { color: var(--soft); font-size: .8rem; }
+    .devis-row-actions { display: flex; gap: .3rem; }
+    .devis-row-actions button { padding: .4rem .8rem; border: 1px solid var(--line); background: #fff; border-radius: 999px; font-size: .78rem; cursor: pointer; }
+    .devis-row-actions button:hover { background: var(--ink); color: #fff; }
+    .devis-row-actions .del:hover { background: #b00020; border-color: #b00020; }
+    .empty-list { text-align: center; color: var(--soft); padding: 2rem 1rem; font-size: .9rem; }
 
-    /* ============================================================
-       TOAST
-       ============================================================ */
-    .save-toast {
-      position: fixed;
-      bottom: 20px; right: 20px;
-      background: #111; color: #fff;
-      padding: 0.7rem 1.2rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-      opacity: 0;
-      transform: translateY(10px);
-      transition: all 0.25s;
-      pointer-events: none;
-      z-index: 9998;
-    }
+    .save-toast { position: fixed; bottom: 20px; right: 20px; background: var(--ink); color: #fff; padding: .8rem 1.3rem; border-radius: 999px; font-size: .9rem; box-shadow: 0 8px 24px rgba(0,0,0,.2); opacity: 0; transform: translateY(10px); transition: all .25s; pointer-events: none; z-index: 9998; }
     .save-toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
@@ -633,11 +399,11 @@
      ============================================================ -->
 <div id="auth" class="auth-gate">
   <form class="auth-box" onsubmit="return checkAuth(event)">
-    <h1>StudioTM · Admin</h1>
-    <p>Accès protégé</p>
+    <img src="/photosite/logo/Noirlong.webp" alt="StudioTM">
     <input type="password" id="pwd" placeholder="Mot de passe" autofocus autocomplete="current-password">
     <button type="submit">Entrer</button>
     <div class="auth-error" id="auth-error"></div>
+    <a href="/admin/">Retour au tableau de bord</a>
   </form>
 </div>
 
@@ -646,14 +412,13 @@
      ============================================================ -->
 <div class="topbar">
   <div class="topbar-left">
+    <a class="btn" href="/admin/">&larr; Tableau de bord</a>
     <img src="/photosite/logo/Noirlong.webp" alt="StudioTM" class="topbar-logo">
-    <span class="topbar-sep">·</span>
-    <span class="topbar-title">Devis</span>
   </div>
   <div class="topbar-actions">
-    <button class="btn" onclick="openDevisList()">📁 Mes docs</button>
-    <button class="btn btn-danger" onclick="resetDevis()">Nouveau</button>
-    <button class="btn" onclick="toggleType()" id="btn-convert">💶 Facturer</button>
+    <button class="btn" onclick="openDevisList()">Mes documents</button>
+    <button class="btn" onclick="resetDevis()">Nouveau</button>
+    <button class="btn" onclick="toggleType()" id="btn-convert">Facturer</button>
     <button class="btn" onclick="saveDevis()">Sauvegarder</button>
     <button class="btn btn-primary" onclick="exportPDF()" id="btn-export">Exporter PDF</button>
   </div>
@@ -663,63 +428,74 @@
      LAYOUT : form (gauche) + preview (droite)
      ============================================================ -->
 <div class="layout">
+  <div class="alerte" id="alerte-iban" hidden>
+    <span>Ton IBAN n'est pas renseigné : il manquera sur tes devis et factures.</span>
+    <button class="btn" type="button" onclick="ouvrirBanque()">Le renseigner</button>
+  </div>
 
   <!-- ===== FORM PANEL ===== -->
   <div class="form-panel">
-
-    <h2>Numéro & dates</h2>
+    <details class="sec" open>
+      <summary>Numéro & dates</summary>
     <label>Numéro de devis</label>
     <input type="text" id="f-numero" oninput="render()">
     <label>Date d'émission</label>
     <input type="date" id="f-date" oninput="render()">
-    <label>Validité (jours) — devis</label>
+    <label>Validité (jours) - devis</label>
     <input type="number" id="f-validite" value="30" oninput="render()">
-    <label>Date d'échéance — facture</label>
+    <label>Date d'échéance - facture</label>
     <input type="date" id="f-echeance" oninput="render()">
-
-    <h2>Client (destinataire)</h2>
+    </details>
+    <details class="sec" open>
+      <summary>Client (destinataire)</summary>
     <label>Nom / Société</label>
     <input type="text" id="f-client-nom" oninput="render()" placeholder="Cabinet HMNOP">
-    <label>Adresse (tape pour rechercher — rue sur la 1ère ligne, CP+ville sur la 2ème)</label>
+    <label>Adresse (tape pour rechercher - rue sur la 1ère ligne, CP+ville sur la 2ème)</label>
     <div class="autocomplete-wrap">
       <textarea id="f-client-adresse" oninput="onAdresseInput(this.value)" autocomplete="off" placeholder="10 rue de la République&#10;69000 Lyon" rows="2"></textarea>
       <div class="autocomplete-list" id="adresse-suggestions" style="display:none;"></div>
     </div>
     <label>Complément d'adresse (optionnel)</label>
     <input type="text" id="f-client-adresse2" oninput="render()" placeholder="Bâtiment B, Étage 3...">
-    <label>SIRET du client (optionnel — pour un pro)</label>
+    <label>SIRET du client (optionnel - pour un pro)</label>
     <input type="text" id="f-client-siret" oninput="render()" placeholder="123 456 789 00012">
     <label>Email</label>
     <input type="email" id="f-client-email" oninput="render()" placeholder="contact@hmnop.fr">
     <label>Téléphone</label>
     <input type="tel" id="f-client-tel" oninput="render()" placeholder="+33 4 12 34 56 78">
-
-    <h2>Objet du devis</h2>
+    </details>
+    <details class="sec">
+      <summary>Objet du devis</summary>
     <label>Objet</label>
-    <input type="text" id="f-objet" oninput="render()" placeholder="Sous-traitance — Conception & Visualisation intérieure">
+    <input type="text" id="f-objet" oninput="render()" placeholder="Sous-traitance - Conception & Visualisation intérieure">
     <label>Projet (détails)</label>
-    <input type="text" id="f-projet" oninput="render()" placeholder="Rénovation complète + surélévation — 160 m²">
+    <input type="text" id="f-projet" oninput="render()" placeholder="Rénovation complète + surélévation - 160 m²">
     <label>Lieu du projet (optionnel)</label>
     <input type="text" id="f-lieu" oninput="render()" placeholder="Lyon, France">
-
-    <h2>Prestations</h2>
+    </details>
+    <details class="sec" open>
+      <summary>Prestations</summary>
     <div id="lignes-editor"></div>
     <button class="ligne-add" onclick="ajouterLigne()">+ Ajouter une prestation</button>
-
-    <h2>Modalités</h2>
+    </details>
+    <details class="sec">
+      <summary>Modalités</summary>
     <label>Modalités de paiement</label>
     <textarea id="f-paiement" oninput="render()" placeholder="Ex: 30 % à la commande, solde à la livraison. Virement bancaire."></textarea>
     <label>Délai d'exécution estimé</label>
     <input type="text" id="f-delai" oninput="render()" placeholder="Ex: 15-20 jours répartis sur ~2 mois à compter de l'acceptation">
-
-    <h2>Notes (optionnel)</h2>
+    </details>
+    <details class="sec">
+      <summary>Notes (optionnel)</summary>
     <textarea id="f-notes" oninput="render()" placeholder="Notes complémentaires visibles sur le devis..."></textarea>
-
-    <h2>Clause de non-responsabilité</h2>
+    </details>
+    <details class="sec">
+      <summary>Clause de non-responsabilité</summary>
     <label>Texte affiché en bas du devis (juste avant la ligne de contact)</label>
     <textarea id="f-disclaimer" oninput="render()" rows="4" placeholder="Ex: Les prestations de StudioTM se limitent à..."></textarea>
-
-    <h2>⚙️ Paramètres émetteur</h2>
+    </details>
+    <details class="sec">
+      <summary>Mes informations</summary>
     <label>Nom (avec mention EI)</label>
     <input type="text" id="f-em-nom" oninput="renderAll()" placeholder="Tom Maradan (EI)">
     <label>Société / Enseigne</label>
@@ -736,24 +512,27 @@
     <input type="tel" id="f-em-tel" oninput="renderAll()">
     <label>Site web</label>
     <input type="text" id="f-em-site" oninput="renderAll()">
-
-    <h2>🏦 Coordonnées bancaires</h2>
+    </details>
+    <details class="sec" id="sec-banque">
+      <summary>Coordonnées bancaires</summary>
     <label>IBAN</label>
     <input type="text" id="f-em-iban" oninput="renderAll()">
     <label>BIC</label>
     <input type="text" id="f-em-bic" oninput="renderAll()">
     <label>Banque</label>
     <input type="text" id="f-em-banque" oninput="renderAll()">
-
-    <h2>🛡️ Assurance RC Pro (optionnel)</h2>
+    </details>
+    <details class="sec">
+      <summary>Assurance RC Pro (facultatif)</summary>
     <label>Nom de l'assureur</label>
     <input type="text" id="f-em-assureur" oninput="renderAll()" placeholder="Ex: MAAF Pro">
     <label>N° de police</label>
     <input type="text" id="f-em-police" oninput="renderAll()">
     <label>Couverture géographique</label>
     <input type="text" id="f-em-geo" oninput="renderAll()" placeholder="France">
-
-    <h2>📝 Textes & libellés du devis</h2>
+    </details>
+    <details class="sec">
+      <summary>Textes du devis</summary>
     <label>Tagline sous le logo</label>
     <input type="text" id="f-tx-tagline" oninput="renderAll()">
 
@@ -783,9 +562,9 @@
       <input type="text" id="f-tx-labelTotalTTC" oninput="renderAll()" title="Label Total TTC">
     </div>
 
-    <label>Mention TVA — titre (en gras)</label>
+    <label>Mention TVA - titre (en gras)</label>
     <input type="text" id="f-tx-mentionTvaTitre" oninput="renderAll()">
-    <label>Mention TVA — suite</label>
+    <label>Mention TVA - suite</label>
     <textarea id="f-tx-mentionTvaSuite" oninput="renderAll()" rows="2"></textarea>
 
     <label>Label "Modalités de paiement"</label>
@@ -795,13 +574,13 @@
     <label>Label "Notes"</label>
     <input type="text" id="f-tx-labelNotes" oninput="renderAll()">
 
-    <label>Bloc signature — "Bon pour accord"</label>
+    <label>Bloc signature - "Bon pour accord"</label>
     <input type="text" id="f-tx-labelSignatureAccord" oninput="renderAll()">
-    <label>Bloc signature — "Date :"</label>
+    <label>Bloc signature - "Date :"</label>
     <input type="text" id="f-tx-labelSignatureDate" oninput="renderAll()">
-    <label>Bloc signature — "Signature du client"</label>
+    <label>Bloc signature - "Signature du client"</label>
     <input type="text" id="f-tx-labelSignatureClient" oninput="renderAll()">
-    <label>Bloc signature — mention</label>
+    <label>Bloc signature - mention</label>
     <input type="text" id="f-tx-labelSignatureMention" oninput="renderAll()">
 
     <label>Ligne contact bas de devis ({tel} et {email} = variables)</label>
@@ -809,7 +588,7 @@
 
     <label>Mention CGV pied de page</label>
     <input type="text" id="f-tx-cgvMention" oninput="renderAll()">
-
+    </details>
   </div>
 
   <!-- ===== PREVIEW PANEL (1 page A4) ===== -->
@@ -820,27 +599,27 @@
 </div>
 
 <!-- ============================================================
-     MODAL — Mes devis
+     MODAL - Mes devis
      ============================================================ -->
 <div class="modal-overlay" id="devis-list-modal" onclick="if(event.target===this) closeDevisList()">
   <div class="modal-content">
     <div class="modal-header">
-      <h2>📁 Mes documents (devis + factures)</h2>
-      <button class="modal-close" onclick="closeDevisList()">×</button>
+      <h2>Mes documents</h2>
+      <button class="btn" type="button" onclick="closeDevisList()">&larr; Retour</button>
     </div>
     <div class="modal-body" id="devis-list-body"></div>
     <div class="modal-footer">
-      <div class="modal-footer-info">Stockés en local sur ton Mac (Safari)</div>
+      <div class="modal-footer-info">Enregistrés dans ce navigateur seulement. Safari peut les effacer : télécharge une sauvegarde.</div>
       <div class="modal-footer-actions">
         <input type="file" id="import-file" accept="application/json" style="display:none" onchange="importDevis(this.files)">
-        <button class="btn" onclick="document.getElementById('import-file').click()">Importer</button>
-        <button class="btn" onclick="exportAllDevis()">Exporter tout (JSON)</button>
+        <button class="btn" onclick="document.getElementById('import-file').click()">Restaurer une sauvegarde</button>
+        <button class="btn" onclick="exportAllDevis()">Télécharger une sauvegarde</button>
       </div>
     </div>
   </div>
 </div>
 
-<div class="save-toast" id="toast">Devis sauvegardé ✓</div>
+<div class="save-toast" id="toast">Devis sauvegardé</div>
 
 <script>
 // ============================================================
@@ -874,7 +653,7 @@ if (sessionStorage.getItem('stm-auth') === '1') {
 }
 
 // ============================================================
-// EMETTEUR (infos StudioTM — modifie ici pour changer partout)
+// EMETTEUR (infos StudioTM - modifie ici pour changer partout)
 // ============================================================
 const EMETTEUR_DEFAULT = {
   nom: 'Tom Maradan (EI)',
@@ -899,17 +678,24 @@ try {
   EMETTEUR = { ...EMETTEUR_DEFAULT, ...saved };
 } catch (e) {}
 
+function ouvrirBanque() {
+  const sec = document.getElementById('sec-banque');
+  sec.open = true;
+  sec.scrollIntoView({ block: 'center' });
+  document.getElementById('f-em-iban').focus();
+}
+function alerteIban() { document.getElementById('alerte-iban').hidden = !!(EMETTEUR.iban || '').trim(); }
 function saveEmetteur() { localStorage.setItem('stm-emetteur', JSON.stringify(EMETTEUR)); }
 
 const DISCLAIMER_DEFAULT = "Les prestations de StudioTM se limitent à la conception et à la production de documents graphiques. StudioTM ne saurait être tenu responsable de l'interprétation, de l'exécution ou de la conformité des travaux réalisés par des tiers sur la base des documents livrés. Toute modification apportée aux documents après livraison engage la seule responsabilité du donneur d'ordre.";
 
 // ============================================================
-// TEXTES — Tous les libellés/mentions du devis (100% éditables)
+// TEXTES - Tous les libellés/mentions du devis (100% éditables)
 // ============================================================
 const TEXTES_DEFAULT = {
   tagline: "Architecture d'intérieur · Lyon",
-  labelEmetteur: "Émetteur — Prestataire",
-  labelDestinataire: "Destinataire — Client",
+  labelEmetteur: "Émetteur - Prestataire",
+  labelDestinataire: "Destinataire - Client",
   labelObjet: "Objet",
   colNum: "#",
   colPrestation: "Prestation",
@@ -920,8 +706,8 @@ const TEXTES_DEFAULT = {
   labelTotalHT: "Total HT",
   labelTva: "TVA 0 % (art. 293 B CGI)",
   labelTotalTTC: "Total TTC à payer",
-  mentionTvaTitre: "TVA non applicable — art. 293 B du CGI",
-  mentionTvaSuite: "(franchise en base de TVA, micro-entreprise). Devis établi en deux exemplaires — un pour le client, un pour le prestataire.",
+  mentionTvaTitre: "TVA non applicable - art. 293 B du CGI",
+  mentionTvaSuite: "(franchise en base de TVA, micro-entreprise). Devis établi en deux exemplaires - un pour le client, un pour le prestataire.",
   labelPaiement: "Modalités de paiement",
   labelDelai: "Délai d'exécution",
   labelNotes: "Notes",
@@ -929,7 +715,7 @@ const TEXTES_DEFAULT = {
   labelSignatureDate: "Date :",
   labelSignatureClient: "Signature du client",
   labelSignatureMention: "Précédée de la mention manuscrite « Bon pour accord »",
-  contactTemplate: "Pour toute question, n'hésitez pas à me contacter au {tel} — {email}.",
+  contactTemplate: "Pour toute question, n'hésitez pas à me contacter au {tel} - {email}.",
   cgvMention: "Conditions générales de prestation disponibles sur simple demande.",
   // Spécifique FACTURE
   titreDevis: "Devis",
@@ -965,6 +751,7 @@ function renderAll() {
   EMETTEUR.numPolice = g('f-em-police');
   EMETTEUR.couvertureGeo = g('f-em-geo');
   saveEmetteur();
+  alerteIban();
   // TEXTES
   Object.keys(TEXTES_DEFAULT).forEach(k => {
     const el = document.getElementById('f-tx-' + k);
@@ -1158,7 +945,7 @@ function syncToForm() {
 }
 
 // ============================================================
-// AUTOCOMPLETE ADRESSE — API BAN gouvernementale
+// AUTOCOMPLETE ADRESSE - API BAN gouvernementale
 // ============================================================
 let adresseDebounce = null;
 function onAdresseInput(query) {
@@ -1198,7 +985,7 @@ document.addEventListener('click', (e) => {
 });
 
 // ============================================================
-// RENDER — page 1 (devis) + page 2 (CGV)
+// RENDER - page 1 (devis) + page 2 (CGV)
 // ============================================================
 function render() {
   syncFromForm();
@@ -1212,7 +999,7 @@ function render() {
       <tr>
         <td class="num">${i + 1}</td>
         <td>
-          <div class="ligne-titre">${escapeHtml(l.titre || '—')}</div>
+          <div class="ligne-titre">${escapeHtml(l.titre || '-')}</div>
           ${l.description ? `<div class="ligne-desc">${escapeHtml(l.description)}</div>` : ''}
         </td>
         <td class="qte">${formatQte(l.quantite || 0)}</td>
@@ -1247,22 +1034,22 @@ function render() {
     <div class="devis-parties">
       <div class="party">
         <h3>${escapeHtml(TEXTES.labelEmetteur)}</h3>
-        <div class="name">${escapeHtml(EMETTEUR.nom)} — ${escapeHtml(EMETTEUR.societe)}</div>
+        <div class="name">${escapeHtml(EMETTEUR.nom)} - ${escapeHtml(EMETTEUR.societe)}</div>
         <div class="info">${escapeHtml(EMETTEUR.adresse)}
-SIRET : ${formatSiret(EMETTEUR.siret)}${EMETTEUR.ape ? ' — APE ' + escapeHtml(EMETTEUR.ape) : ''}
+SIRET : ${formatSiret(EMETTEUR.siret)}${EMETTEUR.ape ? ' - APE ' + escapeHtml(EMETTEUR.ape) : ''}
 ${escapeHtml(EMETTEUR.email)} · ${escapeHtml(EMETTEUR.telephone)}</div>
       </div>
       <div class="party">
         <h3>${escapeHtml(TEXTES.labelDestinataire)}</h3>
-        <div class="name">${escapeHtml(state.client.nom || '—')}</div>
+        <div class="name">${escapeHtml(state.client.nom || '-')}</div>
         <div class="info">${escapeHtml(state.client.adresse || '')}${state.client.adresse2 ? '\n' + escapeHtml(state.client.adresse2) : ''}${state.client.siret ? '\nSIRET : ' + escapeHtml(state.client.siret) : ''}${state.client.email ? '\n' + escapeHtml(state.client.email) : ''}${state.client.tel ? ' · ' + escapeHtml(state.client.tel) : ''}</div>
       </div>
     </div>
 
     <div class="devis-objet">
       <div class="label">${escapeHtml(TEXTES.labelObjet)}</div>
-      <div class="value">${escapeHtml(state.objet || '—')}</div>
-      ${state.projet ? `<div class="projet">${escapeHtml(state.projet)}${state.lieu ? ' — ' + escapeHtml(state.lieu) : ''}</div>` : ''}
+      <div class="value">${escapeHtml(state.objet || '-')}</div>
+      ${state.projet ? `<div class="projet">${escapeHtml(state.projet)}${state.lieu ? ' - ' + escapeHtml(state.lieu) : ''}</div>` : ''}
     </div>
 
     <table class="devis-lignes">
@@ -1292,7 +1079,7 @@ ${escapeHtml(EMETTEUR.email)} · ${escapeHtml(EMETTEUR.telephone)}</div>
     <div class="devis-bas">
       <div class="devis-mentions">
         <strong>${escapeHtml(TEXTES.mentionTvaTitre)}</strong> ${escapeHtml(TEXTES.mentionTvaSuite)}
-        ${EMETTEUR.assureur ? `Assurance RC Pro : ${escapeHtml(EMETTEUR.assureur)} — ${escapeHtml(EMETTEUR.numPolice)} — couverture ${escapeHtml(EMETTEUR.couvertureGeo)}.` : ''}
+        ${EMETTEUR.assureur ? `Assurance RC Pro : ${escapeHtml(EMETTEUR.assureur)} - ${escapeHtml(EMETTEUR.numPolice)} - couverture ${escapeHtml(EMETTEUR.couvertureGeo)}.` : ''}
         ${state.type === 'facture' ? `<br><br>${escapeHtml(TEXTES.mentionRetard)}<br>${escapeHtml(TEXTES.mentionEscompte)}` : ''}
       </div>
 
@@ -1301,7 +1088,7 @@ ${escapeHtml(EMETTEUR.email)} · ${escapeHtml(EMETTEUR.telephone)}</div>
           <h4>${escapeHtml(TEXTES.labelPaiement)}</h4>
           <p>${escapeHtml(state.paiement || 'Virement bancaire à réception de facture.')}<br>
           <strong>IBAN :</strong> ${escapeHtml(EMETTEUR.iban)}<br>
-          <strong>BIC :</strong> ${escapeHtml(EMETTEUR.bic)}${EMETTEUR.banque ? ' — ' + escapeHtml(EMETTEUR.banque) : ''}</p>
+          <strong>BIC :</strong> ${escapeHtml(EMETTEUR.bic)}${EMETTEUR.banque ? ' - ' + escapeHtml(EMETTEUR.banque) : ''}</p>
         </div>
         <div class="paiement-block">
           <h4>${escapeHtml(TEXTES.labelDelai)}</h4>
@@ -1329,7 +1116,7 @@ ${escapeHtml(EMETTEUR.email)} · ${escapeHtml(EMETTEUR.telephone)}</div>
       </div>`}
 
       <div class="devis-footer">
-        ${escapeHtml(EMETTEUR.societe)} — ${escapeHtml(EMETTEUR.nom)} · ${escapeHtml(EMETTEUR.adresse.replace('\n', ' · '))} · SIRET ${formatSiret(EMETTEUR.siret)}<br>
+        ${escapeHtml(EMETTEUR.societe)} - ${escapeHtml(EMETTEUR.nom)} · ${escapeHtml(EMETTEUR.adresse.replace('\n', ' · '))} · SIRET ${formatSiret(EMETTEUR.siret)}<br>
         ${escapeHtml(EMETTEUR.email)} · ${escapeHtml(EMETTEUR.telephone)} · ${escapeHtml(EMETTEUR.site)}<br>
         ${escapeHtml(TEXTES.cgvMention)}
       </div>
@@ -1341,7 +1128,7 @@ ${escapeHtml(EMETTEUR.email)} · ${escapeHtml(EMETTEUR.telephone)}</div>
   // Ancien bloc page 2 CGV désactivé (non obligatoire en B2B, art. L. 441-1 code de commerce)
   const _unusedCGV = `
     <div class="cgv">
-      <div class="cgv-header">Devis ${escapeHtml(state.numero)} — Page 2/2</div>
+      <div class="cgv-header">Devis ${escapeHtml(state.numero)} - Page 2/2</div>
       <h2>Conditions générales de prestation</h2>
 
       <h3>1. Objet</h3>
@@ -1352,7 +1139,7 @@ ${escapeHtml(EMETTEUR.email)} · ${escapeHtml(EMETTEUR.telephone)}</div>
 
       <h3>3. Prix et modalités de paiement</h3>
       <p>Les prix sont exprimés en euros, hors taxes. En application de l'article 293 B du CGI, la TVA n'est pas applicable (franchise en base). Sauf accord contraire, les modalités de paiement sont : ${escapeHtml(state.paiement || 'virement bancaire à réception de facture').toLowerCase()}.</p>
-      <p>IBAN : ${escapeHtml(EMETTEUR.iban)} — BIC : ${escapeHtml(EMETTEUR.bic)}${EMETTEUR.banque ? ' (' + escapeHtml(EMETTEUR.banque) + ')' : ''}.</p>
+      <p>IBAN : ${escapeHtml(EMETTEUR.iban)} - BIC : ${escapeHtml(EMETTEUR.bic)}${EMETTEUR.banque ? ' (' + escapeHtml(EMETTEUR.banque) + ')' : ''}.</p>
 
       <h3>4. Retard de paiement</h3>
       <p>En cas de non-paiement à échéance, des pénalités de retard sont dues de plein droit et sans mise en demeure préalable, au taux annuel équivalent à trois fois le taux d'intérêt légal en vigueur. En sus, une indemnité forfaitaire de recouvrement de <strong>40 €</strong> est due (art. L. 441-10 du code de commerce), sans préjudice de toute autre indemnité complémentaire justifiée par les frais de recouvrement engagés.</p>
@@ -1388,7 +1175,7 @@ ${escapeHtml(EMETTEUR.email)} · ${escapeHtml(EMETTEUR.telephone)}</div>
       <p>Conformément à l'article L. 612-1 du Code de la consommation, tout client particulier a la possibilité, en cas de litige, de recourir gratuitement au service de médiation de la consommation. Le Prestataire adhère à un service de médiation dont les coordonnées sont communiquées sur demande.</p>
 
       <div style="margin-top:1.2rem; padding-top:0.8rem; border-top:1px solid #eee; font-size:0.72rem; color:#999; text-align:center;">
-        ${EMETTEUR.societe} — ${EMETTEUR.nom} · ${EMETTEUR.adresse.replace('\n', ' · ')} · SIRET ${formatSiret(EMETTEUR.siret)}
+        ${EMETTEUR.societe} - ${EMETTEUR.nom} · ${EMETTEUR.adresse.replace('\n', ' · ')} · SIRET ${formatSiret(EMETTEUR.siret)}
       </div>
     </div>
   `;
@@ -1402,7 +1189,7 @@ function saveDevis() {
   const key = `stm-devis-${state.numero}`;
   localStorage.setItem(key, JSON.stringify(state));
   incrementCounter(state.numero);
-  showToast('Devis sauvegardé ✓');
+  showToast('Devis sauvegardé');
 }
 function migrateState(s) {
   // Migration ancien format ligne (montant seul) -> nouveau (quantite/unite/prixUnitaire)
@@ -1520,7 +1307,7 @@ function convertToFacture() {
   syncToForm();
   renderLignesEditor();
   render();
-  showToast(`Facture ${state.numero} créée à partir de ${refDevisOriginal} ✓`);
+  showToast(`Facture ${state.numero} créée à partir de ${refDevisOriginal}`);
 }
 
 // Bascule le titre du bouton selon le type
@@ -1528,10 +1315,10 @@ function updateTypeUI() {
   const btn = document.getElementById('btn-convert');
   if (!btn) return;
   if (state.type === 'facture') {
-    btn.textContent = '↩ Repasser en devis';
+    btn.textContent = 'Repasser en devis';
     btn.title = 'Convertir cette facture en devis';
   } else {
-    btn.textContent = '💶 Facturer';
+    btn.textContent = 'Facturer';
     btn.title = 'Créer une facture à partir de ce devis';
   }
 }
@@ -1547,7 +1334,7 @@ function convertToDevis() {
   }
   syncToForm();
   render();
-  showToast('Repassé en devis ✓');
+  showToast('Repassé en devis');
 }
 
 function toggleType() {
@@ -1556,7 +1343,7 @@ function toggleType() {
 }
 
 // ============================================================
-// EXPORT PDF — single page A4 garanti (html2canvas + jsPDF)
+// EXPORT PDF - single page A4 garanti (html2canvas + jsPDF)
 // ============================================================
 async function exportPDF() {
   const btn = document.getElementById('btn-export');
@@ -1609,7 +1396,7 @@ async function exportPDF() {
     const prefix = state.type === 'facture' ? 'Facture' : 'Devis';
     const filename = `${prefix}-${state.numero || 'brouillon'}.pdf`;
     pdf.save(filename);
-    showToast(`${filename} téléchargé ✓`);
+    showToast(`${filename} téléchargé`);
   } catch (err) {
     console.error('Erreur export PDF :', err);
     alert('Erreur lors de la génération du PDF : ' + (err.message || err));
@@ -1649,7 +1436,7 @@ function openDevisList() {
     body.innerHTML = devis.map(d => {
       const total = (d.data.lignes || []).reduce((s, l) => s + (l.quantite || 0) * (l.prixUnitaire || 0), 0);
       const client = d.data.client?.nom || 'Sans client';
-      const typeBadge = d.data.type === 'facture' ? '💶 Facture' : '📄 Devis';
+      const typeBadge = d.data.type === 'facture' ? 'Facture' : 'Devis';
       return `
         <div class="devis-row">
           <div class="devis-row-info">
@@ -1681,7 +1468,7 @@ function loadSavedDevis(key) {
     renderLignesEditor();
     render();
     closeDevisList();
-    showToast(`Devis ${state.numero} ouvert ✓`);
+    showToast(`Devis ${state.numero} ouvert`);
   } catch (e) {
     alert('Impossible de charger ce devis.');
   }
@@ -1698,7 +1485,7 @@ function duplicateDevis(key) {
     renderLignesEditor();
     render();
     closeDevisList();
-    showToast(`Duplication en ${state.numero} ✓`);
+    showToast(`Duplication en ${state.numero}`);
   } catch (e) {
     alert('Impossible de dupliquer ce devis.');
   }
@@ -1716,7 +1503,9 @@ function exportAllDevis() {
   if (devis.length === 0) { alert('Aucun devis à exporter.'); return; }
   const payload = {
     exported_at: new Date().toISOString(),
-    version: 1,
+    version: 2,
+    emetteur: EMETTEUR,
+    textes: TEXTES,
     devis: {}
   };
   devis.forEach(d => { payload.devis[d.key] = d.data; });
@@ -1729,7 +1518,7 @@ function exportAllDevis() {
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
-  showToast('Export téléchargé ✓');
+  showToast('Export téléchargé');
 }
 
 function importDevis(files) {
@@ -1743,11 +1532,22 @@ function importDevis(files) {
       Object.entries(devis).forEach(([k, v]) => {
         if (k.startsWith('stm-devis-') && v && v.numero) {
           localStorage.setItem(k, JSON.stringify(v));
+          // La numérotation repart après le plus grand numéro restauré
+          const m = v.numero.match(/^(STM|F)-(\d{4})-(\d+)$/);
+          if (m) {
+            const c = `stm-${m[1] === 'F' ? 'facture' : 'devis'}-counter-${m[2]}`;
+            if (+m[3] > +(localStorage.getItem(c) || 0)) localStorage.setItem(c, +m[3]);
+          }
           count++;
         }
       });
+      if (payload.emetteur) { EMETTEUR = { ...EMETTEUR, ...payload.emetteur }; saveEmetteur(); }
+      if (payload.textes) { TEXTES = { ...TEXTES, ...payload.textes }; saveTextes(); }
+      loadEmetteurToForm();
+      alerteIban();
+      render();
       openDevisList();
-      showToast(`${count} devis importé(s) ✓`);
+      showToast(`${count} devis importé(s)`);
     } catch (err) {
       alert('Fichier invalide ou format non reconnu.');
     }
@@ -1766,22 +1566,23 @@ document.addEventListener('keydown', (e) => {
 // ============================================================
 function initDevis() {
   loadEmetteurToForm();
+  alerteIban();
   if (!loadCurrentDevis()) {
     state = {
       numero: nextDevisNumber(),
       date: new Date().toISOString().slice(0, 10),
       validite: 30,
       client: { nom: 'Cabinet HMNOP', adresse: '', adresse2: '', siret: '', email: '', tel: '' },
-      objet: 'Sous-traitance — Conception & Visualisation intérieure',
-      projet: 'Rénovation complète + surélévation — 160 m²',
+      objet: 'Sous-traitance - Conception & Visualisation intérieure',
+      projet: 'Rénovation complète + surélévation - 160 m²',
       lieu: '',
       lignes: [
-        { titre: 'Conception aménagement intérieur', description: "Plans d'implantation de toutes les pièces, zoning, cotations — approche globale du projet intérieur.", quantite: 1, unite: 'forfait', prixUnitaire: 1100 },
+        { titre: 'Conception aménagement intérieur', description: "Plans d'implantation de toutes les pièces, zoning, cotations - approche globale du projet intérieur.", quantite: 1, unite: 'forfait', prixUnitaire: 1100 },
         { titre: 'Détails techniques', description: 'Coupes, élévations et détails sur les éléments clés (salles de bain, escalier, surélévation, points singuliers).', quantite: 1, unite: 'forfait', prixUnitaire: 850 },
         { titre: 'Visualisation 3D (5 à 10 vues)', description: "Perspectives 3D pour valider les volumes et les ambiances. Outil de communication avec le client final et l'archi.", quantite: 1, unite: 'forfait', prixUnitaire: 550 },
         { titre: 'Dossier menuiseries', description: "Plans d'agencement complets à destination du menuisier : dressings, meubles sur mesure, rangements intégrés. Document technique transmissible directement à l'artisan.", quantite: 1, unite: 'forfait', prixUnitaire: 1000 }
       ],
-      paiement: '30 % à la commande (soit 1 050 € HT) — solde à la livraison des documents. Virement bancaire.',
+      paiement: '30 % à la commande (soit 1 050 € HT) - solde à la livraison des documents. Virement bancaire.',
       delai: '15 à 20 jours ouvrés répartis sur environ 2 mois à compter de l\'acceptation du devis.',
       notes: '',
       disclaimer: DISCLAIMER_DEFAULT
