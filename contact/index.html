@@ -213,10 +213,8 @@
 
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 
-<!-- EmailJS -->
-<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<!-- Envoi du formulaire : functions/api/contact.js (Cloudflare + Brevo) -->
 <script>
-  emailjs.init("R8B3JSxI6kY5aOU1T");
   (function () {
     const form = document.getElementById('contact-form');
     const btn = form.querySelector('button[type="submit"]');
@@ -252,11 +250,15 @@
       sending = true;
       btn.disabled = true;
       btn.classList.add('loading');
-      emailjs.sendForm('service_tm', 'template_kv2vrxc', this)
-        .then(() => { form.reset(); window.location.href = "/merci/"; })
+      fetch('/api/contact', { method: 'POST', body: new FormData(form) })
+        .then((res) => {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          form.reset();
+          window.location.href = "/merci/";
+        })
         .catch((err) => {
-          console.error('Erreur EmailJS:', err);
-          alert("Erreur d'envoi. Vérifiez votre connexion et réessayez.");
+          console.error('Erreur formulaire:', err);
+          alert("Erreur d'envoi. Vérifiez votre connexion et réessayez, ou écrivez à contact@studiotm.fr.");
         })
         .finally(() => {
           sending = false;

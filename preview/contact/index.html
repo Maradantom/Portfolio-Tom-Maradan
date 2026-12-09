@@ -235,7 +235,7 @@
 
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 
-<!-- Envoi du formulaire : script o2switch/envoi.php -->
+<!-- Envoi du formulaire : functions/api/contact.js (Cloudflare + Brevo) -->
 <script>
   (function () {
     const form = document.getElementById('contact-form');
@@ -362,7 +362,7 @@
       btn.classList.add('loading');
       const donnees = new FormData(form);
       donnees.set('telephone', (pays.value + ' ' + phone.value).replace(/[().\-\s]+/g, ' ').trim());
-      fetch('https://formulaire.studiotm.fr/envoi.php', { method: 'POST', body: donnees })
+      fetch('/api/contact', { method: 'POST', body: donnees })
         .then((res) => {
           if (!res.ok) throw new Error('HTTP ' + res.status);
           form.reset();
