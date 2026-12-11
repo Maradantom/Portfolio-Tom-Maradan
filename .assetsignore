@@ -1,0 +1,11 @@
+.git
+.github
+.gitignore
+.assetsignore
+.nojekyll
+.DS_Store
+CNAME
+*.md
+wrangler.jsonc
+src
+o2switch

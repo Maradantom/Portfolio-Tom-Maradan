@@ -1,5 +1,5 @@
-// Formulaire de contact de studiotm.fr : Cloudflare Pages Function + API Brevo.
-// Secret à définir dans Cloudflare (Pages > Settings > Variables and Secrets) : BREVO_API_KEY
+// Formulaire de contact de studiotm.fr : Cloudflare Worker + API Brevo.
+// Secret à définir dans Cloudflare (Workers > studiotm > Settings > Variables and Secrets) : BREVO_API_KEY
 // Expéditeur à valider dans Brevo (Senders & IP) : contact@studiotm.fr
 
 const DESTINATAIRE = 'contact@studiotm.fr';
@@ -25,7 +25,7 @@ const NOM = /^[\p{L}\p{M} '’\-]{2,50}$/u;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const TELEPHONE = /^(?:\+|0)[1-9](?:[ .\-]?[0-9]){5,14}$/;
 
-export async function onRequestPost({ request, env }) {
+async function envoyer(request, env) {
   const origine = request.headers.get('Origin') || '';
   if (!ORIGINES.includes(origine) && origine !== new URL(request.url).origin) {
     return reponse(403, false);
@@ -82,5 +82,11 @@ export async function onRequestPost({ request, env }) {
   return reponse(envoi.ok ? 200 : 502, envoi.ok);
 }
 
-// Toute autre méthode : refusée
-export const onRequest = () => reponse(405, false);
+// Seul /api/* arrive ici (voir wrangler.jsonc) ; le reste du site est servi tel quel
+export default {
+  fetch(request, env) {
+    if (new URL(request.url).pathname !== '/api/contact') return reponse(404, false);
+    if (request.method !== 'POST') return reponse(405, false);
+    return envoyer(request, env);
+  },
+};
